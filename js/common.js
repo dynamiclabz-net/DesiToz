@@ -233,14 +233,19 @@
   function mountTrail() {
     if (reduce || !hasGsap || !(window.matchMedia('(hover: hover) and (pointer: fine)').matches || /[?&]trail=1/.test(location.search))) return;
     var layer = document.createElement('div'); layer.className = 'dt-trail'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer);
-    var pool = [], srcs = ['chip', 'makhana-1', 'chip', 'makhana-2', 'chip', 'millet-1', 'makhana-1', 'chip', 'millet-4', 'makhana-2', 'chip', 'red-chilli', 'makhana-1', 'lemon', 'chip', 'coriander-leaf', 'millet-5', 'makhana-2', 'garlic', 'chip', 'cheese-cubes', 'makhana-1', 'tomato-half', 'sev', 'chip', 'star-anise', 'millet-2', 'makhana-2', 'onion-rings', 'pomegranate', 'chip', 'green-chilli', 'makhana-1', 'mustard', 'chilli-flakes', 'chip', 'peppercorn', 'millet-6', 'makhana-2', 'fennel', 'chip', 'mint'];
-    var baseW = function (n) { return n === 'chip' ? 66 : /^makhana/.test(n) ? 54 : /^millet/.test(n) ? 54 : 46; };
+    var T = Object.assign({ trailSize: .6, trailSpacing: 40, trailPieces: 42, trailChips: 4, trailMakhana: 3, trailMillet: 1, trailOther: 3 }, window.DT_CONFIG || {});
+    var OTHER = ['red-chilli', 'lemon', 'coriander-leaf', 'garlic', 'cheese-cubes', 'tomato-half', 'sev', 'star-anise', 'onion-rings', 'pomegranate', 'green-chilli', 'mustard', 'chilli-flakes', 'peppercorn', 'fennel', 'mint'];
+    var kinds = [['chip', ['chip'], T.trailChips], ['makhana', ['makhana-1', 'makhana-2'], T.trailMakhana], ['millet', ['millet-1', 'millet-4', 'millet-5', 'millet-2', 'millet-6'], T.trailMillet], ['other', OTHER, T.trailOther]];
+    var wSum = kinds.reduce(function (n, k) { return n + k[2]; }, 0) || 1, pool = [], srcs = [];
+    kinds.forEach(function (k) { var n = Math.round(T.trailPieces * k[2] / wSum); for (var j = 0; j < n; j++) srcs.push(k[1][j % k[1].length]); });
+    for (var s2 = srcs.length - 1; s2 > 0; s2--) { var r2 = Math.floor(Math.random() * (s2 + 1)), tmp = srcs[s2]; srcs[s2] = srcs[r2]; srcs[r2] = tmp; }
+    var baseW = function (n) { return (n === 'chip' ? 66 : /^makhana/.test(n) ? 54 : /^millet/.test(n) ? 54 : 46) * T.trailSize; };
     for (var i = 0; i < srcs.length; i++) { var im = new Image(); im.src = ING(srcs[i]); im.alt = ''; im.width = baseW(srcs[i]); im.style.width = baseW(srcs[i]) + 'px'; layer.appendChild(im); pool.push(im); }
     var last = { x: -999, y: -999 };
     window.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;
       var dx = e.clientX - last.x, dy = e.clientY - last.y;
-      if (dx * dx + dy * dy < 30 * 30 || !pool.length) return;
+      if (dx * dx + dy * dy < T.trailSpacing * T.trailSpacing || !pool.length) return;
       last.x = e.clientX; last.y = e.clientY;
       var el = pool.pop(), s = rand(.55, 1.1);
       gsap.killTweensOf(el);

@@ -8,7 +8,7 @@
   var mk = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
   var img = function (name, cls) { var i = new Image(); i.src = ING(name); i.alt = ''; i.decoding = 'async'; if (cls) i.className = cls; return i; };
   var floatCls = function () { return pick(['fl-a', 'fl-b', 'fl-c']); };
-  var CONF = window.DT_CONFIG || { heroScroll: 380, mascotScroll: 330, spotlightScroll: 190, spotlightSmooth: .5 };
+  var CONF = Object.assign({ heroScroll: 380, heroSpeed: 1, mascotScroll: 330, spotlightScroll: 190, spotlightSmooth: .5, pileTotal: 106, pileTotalMobile: 55, pileSize: 1, pileDropSpeed: 1, pileChips: 30, pileMakhana: 38, pileMillet: 12, pileOther: 26 }, window.DT_CONFIG || {});
   var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
 
   /* shared: fan of packets (hero + CTA) */
@@ -84,12 +84,14 @@
     var ING_POOL = ['red-chilli', 'lemon', 'garlic', 'coriander-leaf', 'cheese-cubes', 'tomato-half', 'onion-rings', 'green-chilli', 'sev', 'chilli-flakes', 'star-anise', 'mint', 'pomegranate', 'mustard', 'basil', 'dried-chilli', 'cardamom', 'peppercorn'];
     var plan = [];
     var addKind = function (n, names, lo, hi) { for (var q = 0; q < n; q++) plan.push({ name: Array.isArray(names) ? names[q % names.length] : names, lo: lo, hi: hi }); };
-    addKind(M ? 15 : 30, 'chip', 6.5, 10.5);
-    addKind(M ? 20 : 38, ['makhana-1', 'makhana-2'], 5, 9.5);
-    addKind(M ? 6 : 12, ['millet-1', 'millet-4', 'millet-5', 'millet-2', 'millet-6'], 5.5, 9);
-    addKind(M ? 14 : 26, ING_POOL, 4.6, 7.6);
+    var mixSum = (CONF.pileChips + CONF.pileMakhana + CONF.pileMillet + CONF.pileOther) || 1, total = M ? CONF.pileTotalMobile : CONF.pileTotal;
+    var share = function (w) { return Math.round(total * w / mixSum); };
+    addKind(share(CONF.pileChips), 'chip', 6.5, 10.5);
+    addKind(share(CONF.pileMakhana), ['makhana-1', 'makhana-2'], 5, 9.5);
+    addKind(share(CONF.pileMillet), ['millet-1', 'millet-4', 'millet-5', 'millet-2', 'millet-6'], 5.5, 9);
+    addKind(share(CONF.pileOther), ING_POOL, 4.6, 7.6);
     shuffle(plan).forEach(function (p) {
-      var m = img(p.name, 'pile-m'), z2 = rand(p.lo, p.hi);
+      var m = img(p.name, 'pile-m'), z2 = rand(p.lo, p.hi) * CONF.pileSize;
       m.style.cssText = 'left:' + rand(-2, 98) + '%;bottom:' + rand(-5, 15) + 'vh;width:clamp(34px,' + z2 + 'vw,' + (z2 * 14) + 'px)';
       pile.appendChild(m); gsap.set(m, { rotation: rand(0, 360) }); pm.push(m);
     });
@@ -109,7 +111,7 @@
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: reduce ? null : {
-        trigger: hero, start: 'top top', end: '+=' + CONF.heroScroll + '%', scrub: .9, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+        trigger: hero, start: 'top top', end: '+=' + (CONF.heroScroll / Math.max(.2, CONF.heroSpeed)) + '%', scrub: .9, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: function (self) {
           copy.classList.toggle('is-live', self.progress > .8);
           setLine(self.progress);
@@ -168,7 +170,7 @@
     function intro() {
       if (reduce) return;
       gsap.from(logoImg, { scale: .2, rotation: -14, opacity: 0, duration: 1.1, ease: 'elastic.out(1,.55)' });
-      gsap.from(pm, { y: function () { return -window.innerHeight * 1.2; }, opacity: 0, rotation: '+=240', duration: 1.3, ease: 'bounce.out', stagger: { each: .012, from: 'random' }, delay: .2 });
+      gsap.from(pm, { y: function () { return -window.innerHeight * 1.2; }, opacity: 0, rotation: '+=240', duration: 1.3 / Math.max(.2, CONF.pileDropSpeed), ease: 'bounce.out', stagger: { each: .012 / Math.max(.2, CONF.pileDropSpeed), from: 'random' }, delay: .2 });
       gsap.to(mascot, { yPercent: 34, duration: .9, ease: 'back.out(1.8)', delay: .9, overwrite: false });
       gsap.fromTo(bubble, { scale: 0 }, { scale: 1, duration: .6, ease: 'back.out(2.5)', delay: 1.4 });
     }
