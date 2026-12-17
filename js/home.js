@@ -456,10 +456,22 @@
     $$('.why-row').forEach(function (row, idx) {
       var line = $('.why-line', row), fill = $('.wl-fill', row), dir = idx % 2 ? -1 : 1, num = $('[data-count]', row), ing = $('.why-ing', row);
       var target = parseInt(num.getAttribute('data-count'), 10);
+      // scale each headline so the whole phrase fits on screen (phones wrap instead, via CSS)
+      var fit = function () {
+        line.style.fontSize = '';
+        if (window.innerWidth < 768) return;
+        var avail = window.innerWidth - 8, need = line.scrollWidth;
+        if (need > avail) line.style.fontSize = (parseFloat(getComputedStyle(line).fontSize) * avail / need) + 'px';
+      };
+      fit();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); ScrollTrigger.refresh(); });
+      ScrollTrigger.addEventListener('refreshInit', fit);
       if (reduce) { gsap.set(fill, { clipPath: 'inset(0 0% 0 0)' }); num.textContent = target; return; }
-      var dist = function () { return Math.max(0, line.scrollWidth - window.innerWidth + 30); };
-      gsap.fromTo(line, { x: function () { return dir > 0 ? 0 : -dist(); } }, { x: function () { return dir > 0 ? -dist() : 0; }, ease: 'none', scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: .6, invalidateOnRefresh: true } });
-      gsap.to(fill, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: { trigger: row, start: 'top 85%', end: 'top 20%', scrub: .4 } });
+      // gentle drift only: the full line always stays inside the screen
+      var drift = function () { return window.innerWidth * .012; };
+      gsap.fromTo(line, { x: function () { return -dir * drift(); } }, { x: function () { return dir * drift(); }, ease: 'none', scrollTrigger: { trigger: row, start: 'top bottom', end: 'bottom top', scrub: .6, invalidateOnRefresh: true } });
+      // colour fill finishes early, while the row is still in the upper-middle of the screen
+      gsap.to(fill, { clipPath: 'inset(0 0% 0 0)', ease: 'none', scrollTrigger: { trigger: row, start: 'top 95%', end: 'top 55%', scrub: .3 } });
       var o = { v: 0 };
       ScrollTrigger.create({
         trigger: row, start: 'top 70%', once: true, onEnter: function () {
