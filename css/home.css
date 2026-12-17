@@ -339,3 +339,22 @@
   .cta-fan { --fh: clamp(150px, 25vh, 240px); height: clamp(170px, 28vh, 260px); }
   .cta-tag { font-size: .72rem; }
 }
+
+
+/* ---- performance ---- */
+/* one shadow for the whole pile instead of one filter per piece (100+ separate GPU layers) */
+.pile-m { filter: none; will-change: auto; }
+.hero-pile { filter: drop-shadow(0 6px 6px rgba(74, 10, 7, .3)); }
+.speck { will-change: auto; }
+
+/* phones + tablets + any touch device: drop the per-element filters and extra layers */
+@media (max-width: 1099px), (hover: none), (pointer: coarse) {
+  .hel, .hel-in { will-change: auto; }
+  .hel img { filter: none; animation: none !important; }
+  .hero-pile { filter: none; }
+  .fl-food img, .sp-orb img, .ms-orb img, .gm-fl, .why-ing, .pg-mk img { filter: none; }
+  .hero-logo img { filter: drop-shadow(0 12px 0 rgba(74, 10, 7, .16)); }
+  .fan-p img, .fl-packet, .ms-pack img, .sp-pack img, .sp-half img, .pg-item img { filter: drop-shadow(0 14px 12px rgba(74, 10, 7, .34)); }
+  .pg-item.pg-mk img { filter: none; }
+  .pg-item.grabbing img { filter: drop-shadow(0 18px 14px rgba(74, 10, 7, .4)); }
+}

@@ -4,11 +4,12 @@
   var reduce = DT.reduce, $ = DT.$, $$ = DT.$$, rand = DT.rand, pick = DT.pick, ING = DT.ing;
   var hasGsap = typeof gsap !== 'undefined' && window.ScrollTrigger;
   var mobile = function () { return window.innerWidth < 768; };
+  var lite = function () { return window.innerWidth < 1100 || window.matchMedia('(hover: none), (pointer: coarse)').matches; };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var mk = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
   var img = function (name, cls) { var i = new Image(); i.src = ING(name); i.alt = ''; i.decoding = 'async'; if (cls) i.className = cls; return i; };
   var floatCls = function () { return pick(['fl-a', 'fl-b', 'fl-c']); };
-  var CONF = Object.assign({ heroScroll: 380, heroSpeed: 1, mascotScroll: 330, spotlightScroll: 190, spotlightSmooth: .5, pileTotal: 106, pileTotalMobile: 55, pileSize: 1, pileDropSpeed: 1, pileChips: 30, pileMakhana: 38, pileMillet: 12, pileOther: 26 }, window.DT_CONFIG || {});
+  var CONF = Object.assign({ heroScroll: 380, heroSpeed: 1, mascotScroll: 330, spotlightScroll: 190, spotlightSmooth: .5, pileTotal: 106, pileTotalMobile: 36, pileSize: 1, pileDropSpeed: 1, pileChips: 30, pileMakhana: 38, pileMillet: 12, pileOther: 26 }, window.DT_CONFIG || {});
   var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
 
   /* shared: fan of packets (hero + CTA) */
@@ -73,14 +74,14 @@
 
     // specks
     var speckCols = ['#e5302a', '#f7931e', '#7a2a22', '#c9211c', '#fff6e3', '#4a0a07'], sp = [];
-    for (var i = 0; i < 54; i++) {
+    for (var i = 0, nSp = lite() ? 18 : 54; i < nSp; i++) {
       var s = mk('span', 'speck'), z = rand(3, 8);
       s.style.cssText = 'left:' + rand(2, 98) + '%;top:' + rand(4, 92) + '%;width:' + z + 'px;height:' + z * rand(.6, 1.6) + 'px;background:' + pick(speckCols) + ';opacity:' + rand(.6, 1);
       specks.appendChild(s); sp.push(s);
     }
 
     // mixed pile: lots of chips + makhana, then millet and every ingredient
-    var pm = [], M = mobile();
+    var pm = [], M = lite();
     var ING_POOL = ['red-chilli', 'lemon', 'garlic', 'coriander-leaf', 'cheese-cubes', 'tomato-half', 'onion-rings', 'green-chilli', 'sev', 'chilli-flakes', 'star-anise', 'mint', 'pomegranate', 'mustard', 'basil', 'dried-chilli', 'cardamom', 'peppercorn'];
     var plan = [];
     var addKind = function (n, names, lo, hi) { for (var q = 0; q < n; q++) plan.push({ name: Array.isArray(names) ? names[q % names.length] : names, lo: lo, hi: hi }); };
@@ -111,7 +112,7 @@
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: reduce ? null : {
-        trigger: hero, start: 'top top', end: '+=' + (CONF.heroScroll / Math.max(.2, CONF.heroSpeed)) + '%', scrub: .9, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+        trigger: hero, start: 'top top', end: '+=' + (CONF.heroScroll / Math.max(.2, CONF.heroSpeed)) + '%', scrub: lite() ? .3 : .9, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: function (self) {
           copy.classList.toggle('is-live', self.progress > .8);
           setLine(self.progress);
@@ -306,7 +307,7 @@
       Composite.add(world, body); items.push({ el: a, body: body, w: pw, h: ph, kind: 'pack' });
     });
     var mix = ['chip', 'chip', 'makhana-1', 'chip', 'millet-1', 'makhana-2', 'chip', 'red-chilli', 'chip', 'millet-4', 'makhana-1', 'chip', 'lemon', 'coriander-leaf', 'chip', 'makhana-2', 'garlic', 'chip', 'cheese-cubes', 'millet-5', 'chip', 'tomato-half', 'makhana-1', 'chip', 'sev', 'onion-rings', 'chip', 'green-chilli', 'makhana-2', 'chip', 'pomegranate', 'mint', 'chip', 'star-anise', 'millet-2', 'chip', 'mustard', 'chilli-flakes', 'chip', 'makhana-1'];
-    var mc = mobile() ? 18 : 40;
+    var mc = lite() ? 14 : 40;
     for (var k = 0; k < mc; k++) {
       var nm = mix[k % mix.length], isChip = nm === 'chip';
       var d = document.createElement('div'); d.className = 'pg-item pg-mk'; d.setAttribute('aria-hidden', 'true');
@@ -423,7 +424,7 @@
     var tl = gsap.timeline({
       defaults: { ease: 'power2.inOut' },
       scrollTrigger: reduce ? null : {
-        trigger: sec, start: 'top top', end: '+=' + CONF.mascotScroll + '%', scrub: .8, pin: pin, anticipatePin: 1, invalidateOnRefresh: true,
+        trigger: sec, start: 'top top', end: '+=' + CONF.mascotScroll + '%', scrub: lite() ? .3 : .8, pin: pin, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: function (self) { var s = clamp(Math.round(tl.time()), 0, 3); if (s !== curStep) { curStep = s; setMood(s); } }
       }
     });
@@ -534,7 +535,7 @@
     var pool = []; F.forEach(function (f) { pool.push(f.ing[0], f.ing[1]); }); pool.push('makhana-1', 'makhana-2', 'chip');
     pool.forEach(function (n, i) { var o = mk('div', 'sp-orb'); o.style.setProperty('--a', (i * 360 / pool.length) + 'deg'); o.style.setProperty('--r', 'calc(min(60vh, 84vw) * .64)'); o.appendChild(img(n)); ring.appendChild(o); });
     var crumbs = [];
-    for (var i = 0; i < 26; i++) {
+    for (var i = 0, nCr = lite() ? 12 : 26; i < nCr; i++) {
       var c = mk('div', 'sp-crumb'), z = rand(10, 30);
       c.style.cssText = 'width:' + z + 'px;height:' + z * rand(.6, 1.1) + 'px;margin:' + (-z / 2) + 'px 0 0 ' + (-z / 2) + 'px;background-position:' + rand(10, 90) + '% ' + rand(10, 90) + '%;border-radius:' + [30, 70, 50, 40].map(function () { return rand(25, 75) + '%'; }).join(' ');
       crumbsBox.appendChild(c); crumbs.push(c);
@@ -551,7 +552,7 @@
 
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: reduce ? null : { trigger: sec, start: 'top top', end: '+=' + CONF.spotlightScroll + '%', scrub: CONF.spotlightSmooth, pin: pin, anticipatePin: 1, invalidateOnRefresh: true }
+      scrollTrigger: reduce ? null : { trigger: sec, start: 'top top', end: '+=' + CONF.spotlightScroll + '%', scrub: lite() ? Math.min(.3, CONF.spotlightSmooth) : CONF.spotlightSmooth, pin: pin, anticipatePin: 1, invalidateOnRefresh: true }
     });
     tl.to(grp, { scale: 1.05, rotation: 10, opacity: 1, duration: 3, ease: 'power2.in' }, 0)
       .to(lines, { opacity: 1, duration: 2.5 }, .3)
@@ -632,7 +633,10 @@
       if (reduce) return;
       var dirs = [[-260, 0], [0, -200], [260, 0], [0, 220]], d = dirs[i % 4];
       gsap.from(c.el, { x: d[0], y: d[1], rotation: rot + rand(-25, 25), scale: .6, opacity: 0, duration: 1, ease: 'back.out(1.5)', scrollTrigger: { trigger: c.el, start: 'top 88%', once: true, onEnter: function () { setTimeout(function () { react(c.el); }, 700); } } });
-      gsap.to(inn, { y: rand(-14, 14), x: rand(-6, 6), rotation: rand(-1.8, 1.8), duration: rand(3, 5), yoyo: true, repeat: -1, ease: 'sine.inOut' });
+      if (!lite()) {
+        var drift = gsap.to(inn, { y: rand(-14, 14), x: rand(-6, 6), rotation: rand(-1.8, 1.8), duration: rand(3, 5), yoyo: true, repeat: -1, ease: 'sine.inOut', paused: true });
+        ScrollTrigger.create({ trigger: c.el, start: 'top bottom', end: 'bottom top', onToggle: function (st) { if (st.isActive) drift.resume(); else drift.pause(); } });
+      }
     });
     if (!reduce) gsap.to(mas, { rotation: 0, duration: 0 });
   }
@@ -656,7 +660,7 @@
       var left = i % 2 ? rand(78, 94) : rand(2, 18);
       w.style.cssText = 'left:' + left + '%;top:' + (8 + (i * 7.2) % 80) + '%;width:clamp(40px,' + rand(5, 8) + 'vw,110px)';
       inn.appendChild(im); w.appendChild(inn); els.appendChild(w); gsap.set(w, { rotation: rand(-30, 30) });
-      if (!reduce) gsap.to(w, { y: rand(-120, 120), ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
+      if (!reduce && !lite()) gsap.to(w, { y: rand(-120, 120), ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
     if (reduce) return;
     gsap.from(fan.map(function (p) { return p.el; }), { y: 320, opacity: 0, stagger: .1, duration: 1, ease: 'back.out(1.4)', scrollTrigger: { trigger: fanBox, start: 'top 90%' } });

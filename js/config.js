@@ -22,7 +22,9 @@
 
    ---- HERO PILE (the heap that drops in on first load) ----
    pileTotal        total pieces on desktop
-   pileTotalMobile  total pieces on phones
+   pileTotalMobile  total pieces on phones AND tablets (under 1100px wide or touch-only). Keep this under ~60:
+                   every piece is a GPU layer and phones/tablets run out of memory long before desktops do.
+                   Total pieces on phones/tablets
    pileSize         size multiplier for every piece. 1 = current, 0.7 = smaller, 1.3 = bigger
    pileDropSpeed    how fast the heap falls on load. 1 = current, 2 = twice as fast
    pileChips / pileMakhana / pileMillet / pileOther

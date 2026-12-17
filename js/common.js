@@ -13,7 +13,7 @@
   if (hasGsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
     if (window.ScrollToPlugin) gsap.registerPlugin(ScrollToPlugin);
-    ScrollTrigger.config({ ignoreMobileResize: true });
+    ScrollTrigger.config({ ignoreMobileResize: true, limitCallbacks: true });
   }
 
   var DT = (window.DT = { reduce: reduce, rand: rand, pick: pick, $: $, $$: $$, isHome: isHome });
