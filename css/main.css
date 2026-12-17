@@ -196,7 +196,7 @@ a { color: inherit; }
 /* ---------- marquee strips ---------- */
 /* two stacked bars, one clean tilt, shared border: no overlap, no clipped text */
 /* .strip-wrap { position: relative; z-index: 5; padding: 2.6rem 0; overflow: hidden; background: var(--cream);} */
-.strip-wrap { position: relative; z-index: 5; background: transparent; top: -40px;}
+.strip-wrap { position: relative; z-index: 5; background: transparent; top: -60px;}
 .strip-stack { width: 104%; margin-left: -2%; transform: rotate(-1.2deg); overflow: hidden; border-radius: 4px; box-shadow: 0 10px 0 rgba(74, 10, 7, .14); }
 .strip-wrap-end .strip-stack { transform: rotate(1.2deg); }
 .strip { display: flex; align-items: center; width: max-content; padding: .62rem 0; border-block: 4px solid var(--ink); font-family: var(--display); font-size: clamp(1.3rem, 3vw, 2.35rem); line-height: 1.15; text-transform: uppercase; white-space: nowrap; }

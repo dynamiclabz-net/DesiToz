@@ -48,7 +48,7 @@
 .scroll-cue i { font-size: 1.1rem; animation: bob 1.4s ease-in-out infinite; }
 
 /* ---------- 2 · FLAVOURS ---------- */
-.fl { position: relative; padding: 7.5rem 0 5rem; overflow: hidden; color: var(--fl-on, #3a0805); min-height: 100vh; top: -40px}
+.fl { position: relative; padding: 7.5rem 0 5rem; overflow: hidden; color: var(--fl-on, #3a0805); min-height: 100vh; top: -60px}
 .fl-bg, .fl-bg-base, .fl-bg-next, .fl-dots { position: absolute; inset: 0; }
 .fl-bg-next { opacity: 0; }
 .fl-dots { background-image: radial-gradient(rgba(255, 255, 255, .3) 2px, transparent 2.5px); background-size: 32px 32px; opacity: .65; }
@@ -100,7 +100,7 @@
 }
 
 /* ---------- 3 · PLAYGROUND ---------- */
-.pg { position: relative; height: max(100svh, 700px); background: var(--cream); background-image: radial-gradient(rgba(74, 10, 7, .13) 2px, transparent 2.5px); background-size: 30px 30px; overflow: hidden; border-block: 4px solid var(--ink); top: -40px}
+.pg { position: relative; height: max(100svh, 700px); background: var(--cream); background-image: radial-gradient(rgba(74, 10, 7, .13) 2px, transparent 2.5px); background-size: 30px 30px; overflow: hidden; border-block: 4px solid var(--ink); top: -60px}
 .pg-text { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; text-align: center; padding: 3rem 1rem 2rem; pointer-events: none; gap: 1rem; }
 .pg-text h2 { font-size: clamp(2.1rem, 6.6vw, 6.4rem); text-transform: uppercase; max-width: 16ch; text-wrap: balance; }
 .pg-text h2 em { font-style: normal; color: var(--red); }
@@ -113,7 +113,7 @@
 .pg-hint { position: absolute; left: 50%; bottom: 1.1rem; transform: translateX(-50%); z-index: 3; margin: 0; background: var(--ink); color: var(--yellow); padding: .4rem 1.1rem; border-radius: 99px; font: 400 .78rem/1.2 var(--display); text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; pointer-events: none; }
 
 /* ---------- 4 · MASCOT ---------- */
-.ms { position: relative; background: var(--red); top: -40px}
+.ms { position: relative; background: var(--red); top: -60px}
 .ms-pin { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: radial-gradient(circle at 50% 70%, #f2493d 0, var(--red) 55%, #c9211c 100%); }
 .ms-rays { position: absolute; left: 50%; top: 66%; width: 240vmax; height: 240vmax; margin: -120vmax 0 0 -120vmax; background: repeating-conic-gradient(rgba(255, 199, 44, .2) 0 7deg, transparent 7deg 14deg); animation: spin 120s linear infinite; }
 .ms-head { position: absolute; left: 0; right: 0; top: 122px; z-index: 3; padding: 0 1rem; }
@@ -150,7 +150,7 @@
 }
 
 /* ---------- 5 · WHY ---------- */
-.why { position: relative; background: #3a0805; color: var(--cream); padding: 7rem 0 5rem; overflow: hidden; top: -40px}
+.why { position: relative; background: #3a0805; color: var(--cream); padding: 7rem 0 5rem; overflow: hidden; top: -60px}
 .why-specks { position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 199, 44, .22) 2px, transparent 2.5px); background-size: 40px 40px; }
 .why-head { position: relative; margin-bottom: 2rem; }
 .why-rows { position: relative; }
@@ -170,7 +170,7 @@
 .why-ico { font-size: clamp(2.6rem, 5vw, 4rem); color: var(--tint); animation: pulse 2s ease-in-out infinite; }
 
 /* ---------- 6 · SPOTLIGHT ---------- */
-.sp { position: relative; background: #1b0503; color: var(--cream); top: -40px;}
+.sp { position: relative; background: #1b0503; color: var(--cream); top: -60px;}
 .sp-pin { position: relative; height: 100svh; min-height: 640px; overflow: hidden; }
 .sp-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, #8a2f0f 0, #2c0a05 46%, #110302 100%); }
 .sp-lines { position: absolute; left: 50%; top: 50%; width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; background: repeating-conic-gradient(rgba(255, 199, 44, .13) 0 2deg, transparent 2deg 9deg); opacity: 0; }
@@ -204,7 +204,7 @@
 }
 
 /* ---------- 7 · REACTIONS ---------- */
-.rx { position: relative; background: var(--cream); padding: 6.5rem 0 7rem; overflow: hidden; background-image: radial-gradient(rgba(74, 10, 7, .1) 2px, transparent 2.5px); background-size: 30px 30px; top: -40px;}
+.rx { position: relative; background: var(--cream); padding: 6.5rem 0 7rem; overflow: hidden; background-image: radial-gradient(rgba(74, 10, 7, .1) 2px, transparent 2.5px); background-size: 30px 30px; top: -60px;}
 .rx-hl { color: var(--red); }
 .rx-note { font-size: .85rem; font-weight: 600; opacity: .7; margin: .8rem 0 0; }
 .rx-board { position: relative; min-height: 1060px; }
@@ -286,7 +286,7 @@
 .fl-soon { display: inline-flex; align-items: center; gap: .5rem; margin: 1rem 0 0; padding: .35rem 1rem; border: 3px dashed currentColor; border-radius: 99px; font-family: var(--display); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--fl-on, var(--ink)); opacity: .9; }
 
 /* ---------- Har flavour, ek khel ---------- */
-.gm { position: relative; padding: clamp(4.5rem, 9vw, 8rem) 0; background: var(--cream); overflow: hidden; top: -40px;}
+.gm { position: relative; padding: clamp(4.5rem, 9vw, 8rem) 0; background: var(--cream); overflow: hidden; top: -60px;}
 .gm-bg { position: absolute; inset: 0; background: radial-gradient(circle at 12% 12%, rgba(255, 199, 44, .35), transparent 38%), radial-gradient(circle at 92% 88%, rgba(229, 48, 42, .16), transparent 36%); }
 .gm-bg::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(74, 10, 7, .13) 1.6px, transparent 1.6px); background-size: 26px 26px; }
 .gm-head { text-align: center; max-width: 780px; margin: 0 auto clamp(2rem, 4vw, 3.4rem); }
