@@ -53,7 +53,7 @@
     list.innerHTML = lines.map(lineHTML).join('');
     upsell(lines); summary(); ship();
     if (hasGsap && !reduce) {
-      if (firstRender) gsap.from('.ci, .ship, .sum', { y: 50, opacity: 0, stagger: .1, duration: .7, ease: 'back.out(1.4)' });
+      if (firstRender) gsap.from('.ci, .ship, .sum', { y: 50, opacity: 0, stagger: .1, duration: .7, ease: 'back.out(1.4)', clearProps: 'opacity,transform' });
       if (bump) { var row = $('.ci[data-slug="' + bump + '"]'); if (row) gsap.fromTo($$('[data-line], output', row), { scale: 1.4 }, { scale: 1, duration: .5, ease: 'back.out(3)' }); bump = null; }
     }
     firstRender = false;

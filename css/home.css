@@ -12,7 +12,8 @@
   background-size: 36px 36px; background-position: 0 0, 18px 18px;
 }
 .hero-glow { position: absolute; left: 50%; top: 46%; width: 76vmin; height: 76vmin; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .7), transparent 66%); }
-.hero-logo { position: absolute; left: 50%; top: 50%; width: min(64vw, 640px); z-index: 6; will-change: transform; }
+.hero-logo { position: absolute; left: 50%; top: 50%; width: min(78vw, 780px); z-index: 6; will-change: transform; backface-visibility: hidden; }
+@media (max-width: 767px) { .hero-logo { width: 96vw; } }
 .hero-logo img { width: 100%; height: auto; display: block; filter: drop-shadow(0 12px 0 rgba(74, 10, 7, .12)) drop-shadow(0 22px 28px rgba(74, 10, 7, .3)); }
 .hero-els, .hero-specks, .hero-pile { position: absolute; inset: 0; pointer-events: none; }
 .hero-els { z-index: 5; }

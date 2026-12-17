@@ -45,6 +45,7 @@
       '<div class="d-flex align-items-center gap-2 order-lg-3">' +
       '<a class="btn-dt btn-dt-sm d-none d-sm-inline-flex" href="product.html" data-wipe>Shop now</a>' +
       '<a class="dt-icon-btn d-none d-sm-grid" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><i class="bi bi-whatsapp"></i></a>' +
+      '<a class="dt-icon-btn" href="account.html" data-wipe aria-label="My account"><i class="bi bi-person-fill"></i></a>' +
       '<button class="dt-icon-btn dt-cart-btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#miniCart" aria-controls="miniCart" aria-label="Open cart"><i class="bi bi-bag-heart-fill"></i><span class="dt-badge" id="dtBadge">0</span></button>' +
       '<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#dtNav" aria-controls="dtNav" aria-expanded="false" aria-label="Toggle menu"><i class="bi bi-list fs-3 text-dark"></i></button>' +
       '</div></div></nav>';
@@ -120,7 +121,7 @@
       '<form class="dt-news" id="newsForm" novalidate><label class="visually-hidden" for="newsEmail">Email address</label><input id="newsEmail" type="email" required placeholder="you@email.com" autocomplete="email"><button class="btn-dt btn-dt-yellow btn-dt-sm" type="submit">Subscribe</button></form>' +
       '<p class="small mt-2 mb-0" id="newsMsg" role="status"></p>' +
       '<h3 class="mt-4">Say hello</h3><p class="mb-0"><i class="bi bi-envelope-fill me-2"></i><a href="mailto:' + D.brand.email + '">' + D.brand.email + '</a></p></div>' +
-      '</div><div class="f-bottom d-flex flex-wrap justify-content-between gap-2"><span>&copy; 2026 Desitoz. All rights reserved.</span><span>' + D.brand.packLine + '.</span></div></div></footer>';
+      '</div><div class="f-bottom d-flex flex-wrap justify-content-between gap-2"><span>&copy; 2026 Desitoz. All rights reserved.</span><span>' + D.brand.packLine + '.</span><span class="f-credit">Designed by <a href="https://www.dynamiclabz.net/" target="_blank" rel="noopener">Dynamic Labz</a></span></div></div></footer>';
   }
   function mountFooter() {
     var m = $('#siteFooter'); if (!m) return;

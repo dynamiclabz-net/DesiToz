@@ -36,7 +36,7 @@
   });
   var layoutFan = function () {
     var vw = window.innerWidth, pw = vw < 992 ? Math.max(190, Math.min(300, vw * .52)) : Math.max(220, Math.min(420, vw * .3));
-    fanItems.forEach(function (p) { gsap.set(p.el, { xPercent: -50, x: p.t * pw * .27, y: Math.pow(Math.abs(p.t), 1.5) * 14, rotation: p.t * 7 }); });
+    fanItems.forEach(function (p) { gsap.set(p.el, { xPercent: -50, yPercent: -50, x: p.t * pw * .19, y: Math.pow(Math.abs(p.t), 1.5) * 14, rotation: p.t * 7 }); });
   };
 
   function gradient(t) { return 'radial-gradient(circle at 32% 46%, color-mix(in srgb, ' + t.bg + ' 70%, #fff) 0, ' + t.bg + ' 45%, ' + t.bg2 + ' 100%)'; }

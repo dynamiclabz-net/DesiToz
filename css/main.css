@@ -125,7 +125,8 @@ a { color: inherit; }
 
 /* ---------- mini cart (offcanvas) ---------- */
 .dt-offcanvas { --bs-offcanvas-width: 420px; background: var(--cream); border-left: 4px solid var(--ink); }
-.dt-offcanvas .offcanvas-header { border-bottom: 3px dashed var(--ink); padding: 1.1rem 1.3rem; }
+.dt-offcanvas .offcanvas-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 3px dashed var(--ink); padding: 1.1rem 1.3rem; }
+.dt-offcanvas .offcanvas-title { margin: 0; }
 .dt-offcanvas .offcanvas-title { font-family: var(--display); font-size: 1.5rem; text-transform: uppercase; }
 .mini-line { display: grid; grid-template-columns: 74px 1fr auto; gap: .85rem; align-items: center; padding: .8rem 0; border-bottom: 2px dotted rgba(74, 10, 7, .3); }
 .mini-thumb { width: 74px; height: 92px; border-radius: 16px; border: 3px solid var(--ink); display: grid; place-items: center; overflow: hidden; }
@@ -258,3 +259,6 @@ a { color: inherit; }
   .dt-assist-btn { width: 50px; height: 66px; }
   .dt-bubble { max-width: 190px; margin-bottom: 38px; font-size: .8rem; }
 }
+
+.f-credit a { color: var(--yellow); font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.f-credit a:hover { color: #fff; }

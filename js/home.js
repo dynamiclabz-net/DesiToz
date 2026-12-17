@@ -94,7 +94,8 @@
     shuffle(plan).forEach(function (p) {
       var m = img(p.name, 'pile-m'), z2 = rand(p.lo, p.hi) * CONF.pileSize;
       m.style.cssText = 'left:' + rand(-2, 98) + '%;bottom:' + rand(-5, 15) + 'vh;width:clamp(34px,' + z2 + 'vw,' + (z2 * 14) + 'px)';
-      pile.appendChild(m); gsap.set(m, { rotation: rand(0, 360) }); pm.push(m);
+      var r0 = rand(0, 360); m._r0 = r0;
+      pile.appendChild(m); gsap.set(m, reduce ? { rotation: r0 } : { rotation: r0 + 240, y: -window.innerHeight * 1.3, opacity: 0 }); pm.push(m);
     });
 
     // fan
@@ -102,7 +103,8 @@
     fan.forEach(function (p) { gsap.set(p.el, { xPercent: -50 }); });
 
     // mascot + logo initial
-    gsap.set(logo, { xPercent: -50, yPercent: -50, scale: .5 });
+    var G = function () { return mobile() ? 1.5 : 1.22; };
+    gsap.set(logo, { xPercent: -50, yPercent: -50, scale: .5 / G() });
     gsap.set(mascot, { yPercent: 78, rotation: 8 });
 
     var grow = function () { return mobile() ? 1.5 : 1.22; };
@@ -122,7 +124,7 @@
       }
     });
 
-    tl.to(logo, { scale: grow, duration: 2.6, ease: 'power2.out' }, 0);
+    tl.to(logo, { scale: 1, duration: 2.6, ease: 'power2.out' }, 0);
     parts.forEach(function (p, i) {
       var spin = p.rot + rand(-260, 260);
       tl.fromTo(p.w, {
@@ -133,7 +135,7 @@
       var sx = rand(-1, 1), sy = rand(-1, 1), sr = rand(-360, 360);
       tl.fromTo(s, { x: function () { return sx * window.innerWidth * .8; }, y: function () { return sy * window.innerHeight * .8; }, rotation: sr, opacity: 0 }, { x: 0, y: 0, rotation: 0, opacity: 1, duration: rand(1.5, 3), ease: 'power2.out' }, rand(1, 4.2));
     });
-    tl.to(logo, { scale: settle, y: lift, duration: 2.6, ease: 'power3.inOut' }, 5.2);
+    tl.to(logo, { scale: function () { return settle() / G(); }, y: lift, duration: 2.6, ease: 'power3.inOut' }, 5.2);
     tl.to(pile, { y: function () { return window.innerHeight * .14; }, duration: 3 }, 5);
     tl.to(mascot, { yPercent: 8, duration: 3, ease: 'power2.out' }, 1.6);
     fan.forEach(function (p) {
@@ -171,7 +173,7 @@
     function intro() {
       if (reduce) return;
       gsap.from(logoImg, { scale: .2, rotation: -14, opacity: 0, duration: 1.1, ease: 'elastic.out(1,.55)' });
-      gsap.from(pm, { y: function () { return -window.innerHeight * 1.2; }, opacity: 0, rotation: '+=240', duration: 1.3 / Math.max(.2, CONF.pileDropSpeed), ease: 'bounce.out', stagger: { each: .012 / Math.max(.2, CONF.pileDropSpeed), from: 'random' }, delay: .2 });
+      gsap.to(pm, { y: 0, opacity: 1, rotation: function (i, t) { return t._r0; }, duration: 1.3 / Math.max(.2, CONF.pileDropSpeed), ease: 'bounce.out', stagger: { each: .012 / Math.max(.2, CONF.pileDropSpeed), from: 'random' }, delay: .2 });
       gsap.to(mascot, { yPercent: 34, duration: .9, ease: 'back.out(1.8)', delay: .9, overwrite: false });
       gsap.fromTo(bubble, { scale: 0 }, { scale: 1, duration: .6, ease: 'back.out(2.5)', delay: 1.4 });
     }

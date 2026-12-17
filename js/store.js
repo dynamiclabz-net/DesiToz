@@ -70,4 +70,70 @@
   });
 
   window.Cart = Cart;
+
+  /* ---------- account: profile, saved addresses, orders (demo: kept in this browser) ---------- */
+  var ACC_KEY = 'desitoz_account_v1';
+  var STAGES = [
+    { k: 'placed', t: 'Order placed', d: 'We have your order and the kitchen has been told.', h: 0 },
+    { k: 'confirmed', t: 'Confirmed', d: 'Order confirmed. Time to pack your crunch.', h: 0.05 },
+    { k: 'packed', t: 'Packed', d: 'Sealed, boxed and ready for pickup.', h: 3 },
+    { k: 'shipped', t: 'Shipped', d: 'Handed to the courier and on the move.', h: 24 },
+    { k: 'out', t: 'Out for delivery', d: 'Your delivery partner is heading to you.', h: 72 },
+    { k: 'delivered', t: 'Delivered', d: 'Delivered. Enjoy the crunch!', h: 96 }
+  ];
+  function accRead() {
+    try {
+      var a = JSON.parse(localStorage.getItem(ACC_KEY) || '{}');
+      return { profile: a.profile || { name: '', email: '', phone: '' }, addresses: a.addresses || [], orders: a.orders || [] };
+    } catch (e) { return { profile: { name: '', email: '', phone: '' }, addresses: [], orders: [] }; }
+  }
+  function accWrite(a) {
+    try { localStorage.setItem(ACC_KEY, JSON.stringify(a)); } catch (e) { /* storage blocked */ }
+    document.dispatchEvent(new CustomEvent('account:change'));
+  }
+  var uid = function (p) { return p + Math.random().toString(36).slice(2, 8); };
+
+  var Account = {
+    stages: STAGES,
+    profile: function () { return accRead().profile; },
+    setProfile: function (p) { var a = accRead(); a.profile = Object.assign(a.profile, p); accWrite(a); },
+    addresses: function () { return accRead().addresses; },
+    defaultAddress: function () { var l = accRead().addresses; return l.filter(function (x) { return x.isDefault; })[0] || l[0] || null; },
+    saveAddress: function (ad) {
+      var a = accRead(), list = a.addresses;
+      if (ad.id) { list = list.map(function (x) { return x.id === ad.id ? Object.assign({}, x, ad) : x; }); }
+      else { ad.id = uid('a_'); list.push(ad); }
+      if (ad.isDefault || list.length === 1) list.forEach(function (x) { x.isDefault = x.id === ad.id || (list.length === 1); });
+      a.addresses = list; accWrite(a); return ad.id;
+    },
+    findSame: function (ad) {
+      return accRead().addresses.filter(function (x) { return x.line1.toLowerCase() === ad.line1.toLowerCase() && x.pin === ad.pin; })[0] || null;
+    },
+    removeAddress: function (id) {
+      var a = accRead(); a.addresses = a.addresses.filter(function (x) { return x.id !== id; });
+      if (a.addresses.length && !a.addresses.some(function (x) { return x.isDefault; })) a.addresses[0].isDefault = true;
+      accWrite(a);
+    },
+    setDefault: function (id) { var a = accRead(); a.addresses.forEach(function (x) { x.isDefault = x.id === id; }); accWrite(a); },
+    orders: function () { return accRead().orders.slice().sort(function (x, y) { return new Date(y.at) - new Date(x.at); }); },
+    order: function (id) { return accRead().orders.filter(function (o) { return o.id === id; })[0] || null; },
+    addOrder: function (o) { var a = accRead(); a.orders.push(o); accWrite(a); },
+    stageIndex: function (o) {
+      var hrs = (Date.now() - new Date(o.at).getTime()) / 36e5 + (o.boost || 0), idx = 0;
+      STAGES.forEach(function (s, i) { if (hrs >= s.h) idx = i; });
+      return idx;
+    },
+    stageTime: function (o, i) { return new Date(new Date(o.at).getTime() + Math.max(0, STAGES[i].h - (o.boost || 0)) * 36e5); },
+    advance: function (id) {
+      var a = accRead();
+      a.orders.forEach(function (o) {
+        if (o.id !== id) return;
+        var next = Math.min(STAGES.length - 1, Account.stageIndex(o) + 1), hrs = (Date.now() - new Date(o.at).getTime()) / 36e5;
+        o.boost = STAGES[next].h - hrs + 0.01;
+      });
+      accWrite(a);
+    },
+    clear: function () { try { localStorage.removeItem(ACC_KEY); } catch (e) { /* ignore */ } document.dispatchEvent(new CustomEvent('account:change')); }
+  };
+  window.Account = Account;
 })();
