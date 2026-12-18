@@ -97,8 +97,11 @@ a { color: inherit; }
 .dt-strip-track span::after { content: '\2726'; margin-left: 2.8rem; color: var(--yellow); }
 .dt-nav { background: var(--cream); border-bottom: 3px solid var(--ink); padding: .45rem 0; transition: box-shadow .3s; }
 .dt-header.is-scrolled .dt-nav { box-shadow: 0 6px 0 rgba(74, 10, 7, .12); }
+.dt-nav .navbar-brand { display: inline-flex; align-items: center; gap: .3rem; }
 .dt-nav .navbar-brand img { height: 46px; width: auto; display: block; transition: transform .25s; }
-.dt-nav .navbar-brand:hover img { transform: rotate(-3deg) scale(1.04); }
+.dt-nav .navbar-brand .nav-mascot { height: 54px; margin: -4px 0; transform-origin: 50% 100%; }
+.dt-nav .navbar-brand:hover .nav-word { transform: rotate(-3deg) scale(1.04); }
+.dt-nav .navbar-brand:hover .nav-mascot { transform: rotate(8deg) scale(1.08); }
 .dt-nav .nav-link {
   font-family: var(--display); font-size: .86rem; text-transform: uppercase; letter-spacing: .04em; color: var(--ink);
   padding: .5rem 1rem !important; position: relative;

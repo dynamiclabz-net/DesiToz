@@ -366,3 +366,59 @@
   .why-line { display: block; white-space: normal; font-size: clamp(2.8rem, 15.5vw, 5rem); line-height: 1.02; }
   .wl-fill { right: 3vw; }
 }
+
+
+/* ---------- 2 · FLAVOURS v2: one screen on desktop, tap-to-open pack ---------- */
+.fl-halo { pointer-events: none; }
+.fl-packet-wrap { cursor: pointer; -webkit-tap-highlight-color: transparent; transition: translate .25s cubic-bezier(.3, 1.6, .5, 1); }
+.fl-packet-wrap:hover { translate: 0 -6px; }
+.fl-packet-wrap:focus-visible { outline: 4px solid var(--yellow); outline-offset: 10px; border-radius: 24px; }
+.fl-lid { position: absolute; left: 0; top: 0; width: 100%; height: auto; display: none; pointer-events: none; z-index: 4; transform-origin: 0% 12%; filter: drop-shadow(0 6px 8px rgba(0, 0, 0, .28)); }
+.fl-packet { position: relative; z-index: 1; }
+.fl-mouth { position: absolute; left: 4%; top: 2%; width: 92%; height: 14%; z-index: 0; opacity: 0; pointer-events: none; border-radius: 50% 50% 0 0 / 80% 80% 0 0; background: linear-gradient(180deg, #1c0605 0, #4a1308 50%, #d9731a 100%); box-shadow: inset 0 8px 14px rgba(0, 0, 0, .5); }
+.fl-mouth img { position: absolute; bottom: -34%; width: 30%; height: 135%; object-fit: contain; rotate: var(--r, 0deg); filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35)); }
+.fl-burst { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.fl-bit { position: absolute; left: 0; top: 0; will-change: transform; }
+.fl-bit img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 5px rgba(0, 0, 0, .3)); }
+.fl-tap { position: absolute; right: -6%; top: -2%; z-index: 5; rotate: 9deg; padding: .3rem .85rem; background: var(--yellow); color: var(--ink); border: 3px solid var(--ink); border-radius: 99px; box-shadow: 0 4px 0 var(--ink); font: 400 clamp(.7rem, .9vw, .82rem)/1 var(--display); text-transform: uppercase; white-space: nowrap; pointer-events: none; animation: tap-bob 1.6s ease-in-out infinite; transition: opacity .3s, scale .3s; }
+.fl-tap.is-gone { opacity: 0; scale: .6; }
+@keyframes tap-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+
+@media (min-width: 992px) {
+  .fl { padding: 6.6rem 0 2rem; min-height: max(100svh, 660px); display: flex; flex-direction: column; justify-content: center; }
+  .fl > .container-xl { width: 100%; }
+  .fl-head .sec-title { font-size: clamp(2.2rem, 4.6vw, 4rem); }
+  .fl-soon { margin-top: .6rem; }
+  .fl-ring { height: clamp(430px, calc(100svh - 310px), 640px); margin-top: .4rem; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 3rem); }
+  .fl-stage { position: relative; left: auto; top: auto; transform: none; grid-column: 2; grid-row: 1; }
+  .fl-pills { position: static; inset: auto; grid-column: 1; grid-row: 1; display: flex; flex-direction: column; align-items: flex-end; gap: .75rem; }
+  .fl-pill { position: relative; left: auto; top: auto; transform: none; width: min(100%, 15.5rem); }
+  .fl-pill:nth-child(2), .fl-pill:nth-child(4) { translate: 14px 0; }
+  .fl-pill:nth-child(3) { translate: 28px 0; }
+  .fl-info { grid-column: 3; grid-row: 1; margin: 0; justify-content: flex-start; }
+  .fl-info-card { width: min(100%, 26rem); text-align: left; }
+  .fl-tags, .fl-buy { justify-content: flex-start; }
+  .fl-info-card p { margin-left: 0; margin-right: 0; }
+}
+
+@media (max-width: 991.98px) {
+  .fl { padding: 5.4rem 0 1.6rem; }
+  .fl-head .eyebrow { font-size: .72rem; }
+  .fl-head .sec-title { font-size: clamp(1.7rem, 7.4vw, 2.4rem); margin-top: .5rem !important; }
+  .fl-soon { margin-top: .5rem; padding: .22rem .7rem; font-size: .64rem; white-space: nowrap; }
+  .fl-ring { padding-top: 0; gap: .2rem; }
+  .fl-packet-wrap { width: clamp(170px, min(46vw, 27svh), 240px); }
+  .fl-stage { margin: .5rem 0 .2rem; }
+  .fl-tap { right: -22%; }
+  .fl-pills { padding: .5rem 1rem .6rem; }
+  .fl-pill { padding: .25rem .9rem .25rem .3rem; }
+  .fl-pill .pill-thumb { width: 38px; height: 38px; }
+  .fl-info { width: 100%; margin-top: 0; }
+  .fl-info-card { padding: .9rem 1rem; }
+  .fl-info-card h3 { font-size: clamp(1.5rem, 7vw, 2rem); margin-bottom: .25rem; }
+  .fl-info-card p { font-size: .9rem; line-height: 1.35; margin-bottom: .6rem; }
+  .fl-tags { margin-bottom: .4rem; }
+  .fl-buy { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .fl-price { grid-column: 1 / -1; font-size: 1.35rem; line-height: 1; }
+  .fl-buy .btn-dt { justify-content: center; padding: .55rem .6rem; font-size: .85rem; }
+}

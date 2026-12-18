@@ -202,6 +202,78 @@
 
     function grad(f) { return 'radial-gradient(circle at 50% 46%, color-mix(in srgb, ' + f.theme.bg + ' 72%, #fff) 0, ' + f.theme.bg + ' 42%, ' + f.theme.bg2 + ' 100%)'; }
 
+
+    /* ---------- tap the pack: it tears open and the chips fly out ---------- */
+    var stage = $('.fl-stage'), tap = $('#flTap'), lid = mk('img', 'fl-lid'), mouth = mk('span', 'fl-mouth'), burst = mk('div', 'fl-burst');
+    lid.alt = ''; lid.setAttribute('aria-hidden', 'true');
+    mouth.innerHTML = '<img src="' + ING('chip') + '" alt="" style="left:6%;--r:-18deg"><img src="' + ING('chip') + '" alt="" style="left:36%;--r:6deg;height:150%"><img src="' + ING('chip') + '" alt="" style="left:64%;--r:24deg">';
+    wrap.insertBefore(mouth, pk); wrap.appendChild(lid); stage.appendChild(burst);
+    wrap.setAttribute('role', 'button'); wrap.tabIndex = 0;
+    var ZIG = [[-20, 11], [0, 11], [8, 14.5], [16, 10], [24, 14.5], [32, 10], [40, 14.5], [48, 10], [56, 14.5], [64, 10], [72, 14.5], [80, 10], [88, 14.5], [100, 11], [120, 11]];
+    var poly = function (pts) { return 'polygon(' + pts.map(function (p) { return p[0] + '% ' + p[1] + '%'; }).join(',') + ')'; };
+    var BODY_CLIP = poly(ZIG.concat([[120, 140], [-20, 140]]));
+    var LID_CLIP = poly([[-20, -30], [120, -30]].concat(ZIG.slice().reverse()));
+    var openTl = null, bits = [];
+
+    function resetPack() {
+      if (openTl) { openTl.kill(); openTl = null; }
+      bits.forEach(function (b) { gsap.killTweensOf(b); b.remove(); }); bits = [];
+      gsap.killTweensOf([wrap, lid, mouth]);
+      gsap.set(lid, { display: 'none', clearProps: 'transform,opacity' });
+      gsap.set(mouth, { opacity: 0, clearProps: 'transform' });
+      gsap.set(pk, { clipPath: 'none' });
+      gsap.set(wrap, { clearProps: 'transform' });
+      pk.style.animation = '';
+    }
+
+    function openPack() {
+      if (openTl || cur < 0) return;
+      var f = F[cur], W = wrap.offsetWidth, mob = mobile();
+      tap.classList.add('is-gone');
+      if (reduce) { if (DT.assistant) DT.assistant.say('Crunch crunch!', 1800); return; }
+      pk.style.animation = 'none';
+      gsap.set(lid, { display: 'block', clipPath: LID_CLIP, x: 0, y: 0, rotation: 0, opacity: 1 });
+      gsap.set(pk, { clipPath: BODY_CLIP });
+      gsap.set(mouth, { opacity: 0, scaleY: .2, transformOrigin: '50% 50%' });
+
+      function throwChips() {
+        var sr = stage.getBoundingClientRect(), mr = mouth.getBoundingClientRect();
+        var ox = mr.left - sr.left + mr.width / 2, oy = mr.top - sr.top + mr.height * .5;
+        var n = mob ? 34 : 60, size = W * (mob ? .2 : .17);
+        for (var k = 0; k < n; k++) {
+          var el = mk('div', 'fl-bit'), wave = Math.floor(k / (n / 3));
+          el.appendChild(img('chip')); burst.appendChild(el); bits.push(el);
+          var s = size * rand(.7, 1.2), dx = rand(-1, 1) * W * (mob ? .85 : 1.1), up = rand(.5, 1.35) * W * (mob ? .8 : 1), down = rand(.9, 1.5) * W * 1.15, rr = rand(-500, 500), d = wave * .16 + (k % (n / 3)) * .012;
+          el.style.width = s + 'px';
+          gsap.set(el, { xPercent: -50, yPercent: -50, x: ox + rand(-W * .25, W * .25), y: oy, scale: .15, rotation: rand(-90, 90) });
+          gsap.to(el, { keyframes: [
+            { x: ox + dx * .6, y: oy - up, scale: 1, rotation: '+=' + rr * .5, duration: .6, ease: 'power2.out' },
+            { x: ox + dx, y: oy + down, rotation: '+=' + rr * .5, duration: 1.2, ease: 'power2.in' }
+          ], delay: d });
+          gsap.to(el, { opacity: 0, duration: .35, delay: d + 1.45 });
+        }
+      }
+
+      openTl = gsap.timeline({ onComplete: function () { bits.forEach(function (b) { b.remove(); }); bits = []; openTl = null; pk.style.animation = ''; } });
+      openTl
+        .to(wrap, { scale: 1.36, rotationY: -22, rotationZ: -8, y: -8, duration: .6, ease: 'back.out(1.3)' })
+        .to(wrap, { keyframes: [{ rotationZ: -13, duration: .07 }, { rotationZ: 2, duration: .09 }, { rotationZ: -12, duration: .09 }, { rotationZ: 0, duration: .09 }, { rotationZ: -9, duration: .08 }], scale: 1.46, ease: 'sine.inOut' })
+        .addLabel('pop')
+        .to(wrap, { scaleX: 1.3, scaleY: 1.52, duration: .1, ease: 'power4.out' }, 'pop')
+        .to(wrap, { scaleX: 1.38, scaleY: 1.38, rotationZ: -6, duration: .55, ease: 'elastic.out(1,.4)' }, 'pop+=.1')
+        .to(lid, { x: W * .6, y: -W * .6, rotation: 40, duration: .75, ease: 'power2.out' }, 'pop')
+        .to(lid, { opacity: 0, duration: .3, ease: 'none' }, 'pop+=.4')
+        .to(mouth, { opacity: 1, scaleY: 1, duration: .14, ease: 'power2.out' }, 'pop')
+        .add(throwChips, 'pop')
+        .add(function () { if (DT.assistant) DT.assistant.say('Crunch time, boss!', 2400); }, 'pop+=.15')
+        .to(mouth, { opacity: 0, duration: .5 }, 'pop+=1.7')
+        .addLabel('settle', 'pop+=2')
+        .add(function () { gsap.set(lid, { display: 'none', clearProps: 'transform,opacity' }); gsap.set(pk, { clipPath: 'none' }); DT.pop(wrap, f.slug, { count: 10 }); }, 'settle')
+        .to(wrap, { scale: 1, scaleX: 1, scaleY: 1, rotationY: 0, rotationZ: 0, y: 0, duration: .8, ease: 'back.out(1.6)' }, 'settle');
+    }
+    wrap.addEventListener('click', openPack);
+    wrap.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPack(); } });
+
     function buildFoods(f, first) {
       Array.prototype.slice.call(foods.children).forEach(function (el) {
         gsap.killTweensOf(el);
@@ -226,6 +298,8 @@
     function select(i, ev, silent) {
       if (i === cur) return;
       var f = F[i], first = cur < 0; cur = i;
+      if (openTl) resetPack();
+      lid.src = f.packet; wrap.setAttribute('aria-label', 'Open the ' + f.name + ' pack and see the chips');
       pills.forEach(function (p, k) { var on = k === i; p.classList.toggle('is-active', on); p.setAttribute('aria-pressed', on); });
       sec.style.setProperty('--fl-on', f.theme.on);
       var g = grad(f);

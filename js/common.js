@@ -34,7 +34,7 @@
       '<div class="dt-strip" aria-hidden="true"><div class="dt-strip-track">' + track + track + '</div></div>' +
       '<nav class="navbar navbar-expand-lg dt-nav" aria-label="Main">' +
       '<div class="container-xl">' +
-      '<a class="navbar-brand" href="index.html" data-wipe aria-label="Desitoz home"><img src="img/brand/wordmark.webp" width="110" height="46" alt="Desitoz"></a>' +
+      '<a class="navbar-brand" href="index.html" data-wipe aria-label="Desitoz home"><img class="nav-mascot" src="img/brand/mascot.webp" width="40" height="54" alt=""><img class="nav-word" src="img/brand/wordmark.webp" width="110" height="46" alt="Desitoz"></a>' +
       '<div class="collapse navbar-collapse justify-content-center" id="dtNav"><ul class="navbar-nav align-items-lg-center">' +
       '<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="product.html" role="button" data-bs-toggle="dropdown" aria-expanded="false">Shop now</a>' +
       '<ul class="dropdown-menu">' + drop + '<li><hr class="dropdown-divider"></li><li><a class="dropdown-item" href="product.html" data-wipe><span>See all flavours</span></a></li></ul></li>' +
