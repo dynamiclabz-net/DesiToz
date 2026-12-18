@@ -50,6 +50,7 @@
     var hero = $('#hero'), els = $('.hero-els'), specks = $('.hero-specks'), pile = $('.hero-pile'), logo = $('.hero-logo'), logoImg = $('img', logo);
     var copy = $('.hero-copy'), fanBox = $('#heroFan'), mascot = $('.hero-mascot'), bubble = $('#heroBubble'), cue = $('.scroll-cue');
     var s1 = $('.hs-1'), s2 = $('.hs-2');
+    logo.style.setProperty('--logo-w', Math.max(200, CONF.logoSize || 780) + 'px');
 
     // flying ingredients: [img, left%, top%, width vw, rot, from, front]
     var CFG = [
@@ -150,6 +151,7 @@
     tl.fromTo(s2, { scale: 0, rotation: 90, opacity: 0 }, { scale: 1, rotation: 10, opacity: 1, duration: 1, ease: 'back.out(2.2)' }, 8);
     tl.to({}, { duration: 1.2 }, 8.9);
     if (reduce) tl.progress(1);
+    if (new URLSearchParams(location.search).get('logotest') && !reduce) logoTest(logo, logoImg, tl);
 
     // mascot speech by progress
     var LINES = [[0, 'Oye! Scroll karo!'], [.18, 'Dekho kya aa raha hai!'], [.5, 'Wah! Itna crunch!'], [.82, 'Flavour choose karo, boss!']], lineIdx = -1;
@@ -178,6 +180,31 @@
       gsap.fromTo(bubble, { scale: 0 }, { scale: 1, duration: .6, ease: 'back.out(2.5)', delay: 1.4 });
     }
     DT.ready.then(intro);
+  }
+
+
+  /* ---------- hero logo test panel (open index.html?logotest=1) ---------- */
+  function logoTest(logo, logoImg, tl) {
+    var st = tl.scrollTrigger, box = mk('div', '');
+    box.style.cssText = 'position:fixed;right:12px;top:110px;z-index:99999;width:250px;padding:12px;background:#fff6e3;color:#4a0a07;border:3px solid #4a0a07;border-radius:14px;box-shadow:4px 4px 0 #4a0a07;font:12px/1.5 ui-monospace,Menlo,monospace';
+    box.innerHTML = '<b>LOGO TEST</b><pre id="ltOut" style="margin:6px 0;white-space:pre-wrap;font:inherit"></pre>' +
+      '<label style="display:block">Max logo width: <b id="ltVal"></b>px<input id="ltSize" type="range" min="300" max="1100" step="10" style="width:100%"></label>' +
+      '<div style="display:flex;gap:6px;margin-top:6px"><button id="ltBig" type="button" style="flex:1;padding:4px;border:2px solid #4a0a07;border-radius:8px;background:#ffc72c;font:inherit;cursor:pointer">Jump to biggest</button><button id="ltTop" type="button" style="flex:1;padding:4px;border:2px solid #4a0a07;border-radius:8px;background:#fff;font:inherit;cursor:pointer">Top</button></div>';
+    document.body.appendChild(box);
+    var out = box.querySelector('#ltOut'), size = box.querySelector('#ltSize'), val = box.querySelector('#ltVal');
+    size.value = Math.max(200, CONF.logoSize || 780); val.textContent = size.value;
+    size.addEventListener('input', function () { val.textContent = size.value; logo.style.setProperty('--logo-w', size.value + 'px'); });
+    box.querySelector('#ltBig').addEventListener('click', function () { window.scrollTo({ top: st.start + (st.end - st.start) * (2.6 / tl.duration()), behavior: 'smooth' }); });
+    box.querySelector('#ltTop').addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    gsap.ticker.add(function () {
+      var r = logoImg.getBoundingClientRect(), dpr = window.devicePixelRatio || 1, need = Math.round(r.width * dpr), nat = logoImg.naturalWidth;
+      out.textContent = 'scroll    ' + Math.round(st.progress * 100) + '%\n' +
+        'scale     ' + (+gsap.getProperty(logo, 'scale')).toFixed(2) + '\n' +
+        'on screen ' + Math.round(r.width) + ' x ' + Math.round(r.height) + ' px\n' +
+        'opacity   ' + getComputedStyle(logoImg).opacity + '\n' +
+        'pixels    ' + need + ' needed / ' + nat + ' in file\n' +
+        (need <= nat * 1.05 ? 'sharp: yes' : 'sharp: NO (upscaled) - lower the max width');
+    });
   }
 
   /* ---------- 2 · FLAVOURS ---------- */

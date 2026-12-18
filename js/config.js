@@ -11,6 +11,11 @@
    spotlightScroll  "Something crunchy is coming" length
    spotlightSmooth  seconds of easing on that section (0 = locked to scrollbar, 1 = floaty)
 
+   ---- HERO LOGO ----
+   logoSize         widest the big hero logo ever gets, in pixels (it is also capped at 78% of the screen).
+                    Lower it if the logo ever looks too big or soft. 780 = current.
+   To test the logo while scrolling, open  index.html?logotest=1  (shows a live readout panel).
+
    ---- CURSOR TRAIL (the falling chips / makhana / millet behind the mouse) ----
    trailSize        size multiplier. 1 = big, 0.5 = half size, 0.3 = tiny
    trailSpacing     pixels the mouse must move before the next piece drops (higher = fewer pieces)
@@ -36,6 +41,8 @@ window.DT_CONFIG = {
   spotlightScroll: 190,
   spotlightSmooth: 0.5,
 
+  logoSize: 700,
+
   trailSize: 0.6,
   trailSpacing: 30,
   trailPieces: 42,
@@ -45,7 +52,7 @@ window.DT_CONFIG = {
   trailOther: 3,
 
   pileTotal: 232,
-  pileTotalMobile: 120,
+  pileTotalMobile: 48,
   pileSize: 0.75,
   pileDropSpeed: 2,
   pileChips: 100,
