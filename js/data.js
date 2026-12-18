@@ -32,6 +32,20 @@
       hint: 'Cream & Onion \u2014 classic hai, kabhi fail nahi hota!'
     },
     {
+      slug: 'masala',
+      game: { name: 'Rassa Kashi', en: 'Tug of war', line: 'Pull harder! Masala Magic brings all the heat to the rope.' },
+      name: 'Masala Magic',
+      price: 59,
+      packet: 'img/packets/masala.webp',
+      theme: { bg: '#1B4268', bg2: '#0C2542', ink: '#07182C', on: '#FFF6E3', accent: '#FFC72C', tone: 'dark' },
+      tags: ['Bold', 'Teekha', 'Desi masala'],
+      tagline: 'Teekha pasand hai? Yeh tumhara hai.',
+      desc: 'A bold blast of Indian masala and chilli heat, for people who like their snack with swagger.',
+      ing: ['chilli-powder', 'dried-chilli', 'star-anise', 'cardamom', 'peppercorn', 'cinnamon'],
+      inside: [['Chilli', 'chilli-powder'], ['Whole spices', 'star-anise'], ['Pepper', 'peppercorn'], ['Elaichi', 'cardamom']],
+      hint: 'Masala Magic \u2014 teekha pasand hai? Yeh tumhara hai!'
+    },
+    {
       slug: 'dahipapdi',
       game: { name: 'Daud', en: 'The sprint', line: 'On your marks! Chatpata, cool and quick off the line.' },
       name: 'Dahi Papdi Chaat',
@@ -58,21 +72,7 @@
       ing: ['cheese-wedge', 'tomato', 'tomato-half', 'cheese-cubes', 'basil', 'cheese-shred'],
       inside: [['Cheese', 'cheese-wedge'], ['Tomato', 'tomato'], ['Basil', 'basil'], ['Cheese shreds', 'cheese-shred']],
       hint: 'Cheesy aur tangy \u2014 double dhamaka!'
-    },
-    {
-      slug: 'masala',
-      game: { name: 'Rassa Kashi', en: 'Tug of war', line: 'Pull harder! Masala Magic brings all the heat to the rope.' },
-      name: 'Masala Magic',
-      price: 59,
-      packet: 'img/packets/masala.webp',
-      theme: { bg: '#1B4268', bg2: '#0C2542', ink: '#07182C', on: '#FFF6E3', accent: '#FFC72C', tone: 'dark' },
-      tags: ['Bold', 'Teekha', 'Desi masala'],
-      tagline: 'Teekha pasand hai? Yeh tumhara hai.',
-      desc: 'A bold blast of Indian masala and chilli heat, for people who like their snack with swagger.',
-      ing: ['chilli-powder', 'dried-chilli', 'star-anise', 'cardamom', 'peppercorn', 'cinnamon'],
-      inside: [['Chilli', 'chilli-powder'], ['Whole spices', 'star-anise'], ['Pepper', 'peppercorn'], ['Elaichi', 'cardamom']],
-      hint: 'Masala Magic \u2014 teekha pasand hai? Yeh tumhara hai!'
-    }
+    }    
   ];
 
   var bySlug = {};
