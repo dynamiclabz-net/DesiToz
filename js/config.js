@@ -52,7 +52,7 @@ window.DT_CONFIG = {
   trailOther: 3,
 
   pileTotal: 232,
-  pileTotalMobile: 48,
+  pileTotalMobile: 120,
   pileSize: 0.75,
   pileDropSpeed: 2,
   pileChips: 100,
