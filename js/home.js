@@ -5,6 +5,16 @@
   var hasGsap = typeof gsap !== 'undefined' && window.ScrollTrigger;
   var mobile = function () { return window.innerWidth < 768; };
   var lite = function () { return window.innerWidth < 1100 || window.matchMedia('(hover: none), (pointer: coarse)').matches; };
+  var device = function () {
+    var f = new URLSearchParams(location.search).get('device');
+    if (f === 'mobile' || f === 'tablet' || f === 'desktop') return f;
+    var w = window.innerWidth;
+    return w < 768 ? 'mobile' : (w < 1100 ? 'tablet' : 'desktop');
+  };
+  var perDevice = function (key) {
+    var v = CONF[key + (device() === 'mobile' ? 'Mobile' : device() === 'tablet' ? 'Tablet' : '')];
+    return isFinite(v) && v > 0 ? v : CONF[key];
+  };
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var mk = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
   var img = function (name, cls) { var i = new Image(); i.src = ING(name); i.alt = ''; i.decoding = 'async'; if (cls) i.className = cls; return i; };
@@ -115,7 +125,7 @@
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: reduce ? null : {
-        trigger: hero, start: 'top top', end: '+=' + (CONF.heroScroll / Math.max(.2, CONF.heroSpeed)) + '%', scrub: lite() ? .3 : .9, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+        trigger: hero, start: 'top top', end: function () { return '+=' + (perDevice('heroScroll') / Math.max(.2, CONF.heroSpeed)) + '%'; }, scrub: lite() ? .3 : .9, pin: true, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: function (self) {
           copy.classList.toggle('is-live', self.progress > .8);
           setLine(self.progress);
@@ -527,7 +537,7 @@
     var tl = gsap.timeline({
       defaults: { ease: 'power2.inOut' },
       scrollTrigger: reduce ? null : {
-        trigger: sec, start: 'top top', end: '+=' + CONF.mascotScroll + '%', scrub: lite() ? .3 : .8, pin: pin, anticipatePin: 1, invalidateOnRefresh: true,
+        trigger: sec, start: 'top top', end: function () { return '+=' + perDevice('mascotScroll') + '%'; }, scrub: lite() ? .3 : .8, pin: pin, anticipatePin: 1, invalidateOnRefresh: true,
         onUpdate: function (self) { var s = clamp(Math.round(tl.time()), 0, 3); if (s !== curStep) { curStep = s; setMood(s); } }
       }
     });
@@ -667,7 +677,7 @@
 
     var tl = gsap.timeline({
       defaults: { ease: 'none' },
-      scrollTrigger: reduce ? null : { trigger: sec, start: 'top top', end: '+=' + CONF.spotlightScroll + '%', scrub: lite() ? Math.min(.3, CONF.spotlightSmooth) : CONF.spotlightSmooth, pin: pin, anticipatePin: 1, invalidateOnRefresh: true }
+      scrollTrigger: reduce ? null : { trigger: sec, start: 'top top', end: function () { return '+=' + perDevice('spotlightScroll') + '%'; }, scrub: lite() ? Math.min(.3, CONF.spotlightSmooth) : CONF.spotlightSmooth, pin: pin, anticipatePin: 1, invalidateOnRefresh: true }
     });
     tl.to(grp, { scale: 1.05, rotation: 10, opacity: 1, duration: 3, ease: 'power2.in' }, 0)
       .to(lines, { opacity: 1, duration: 2.5 }, .3)

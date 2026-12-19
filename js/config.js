@@ -4,11 +4,18 @@
    index.html?heroSpeed=2&trailSize=0.5&pileTotal=160&pileChips=50
 
    ---- SCROLL LENGTH (percent of the screen height each pinned section needs) ----
+   Every length has three versions so each device can be tuned on its own:
+       name  = desktop (1100px and wider)      nameTablet = 768 to 1099px      nameMobile = under 768px
+   A smaller number = less scrolling = a faster animation. On phones and tablets try 120 to 250.
+   To preview a device on your computer add ?device=mobile or ?device=tablet to the URL,
+   e.g.  index.html?device=mobile&heroScrollMobile=150
+
    heroScroll       hero base length: logo grows, ingredients fly in, packets fan up
    heroSpeed        hero speed multiplier. 1 = original. 2 = twice as fast (half the scrolling).
                     Final hero length = heroScroll / heroSpeed
-   mascotScroll     mascot section length
-   spotlightScroll  "Something crunchy is coming" length
+   heroScrollTablet / heroScrollMobile      same, for tablets / phones
+   mascotScroll     mascot section length            (also mascotScrollTablet / mascotScrollMobile)
+   spotlightScroll  "Something crunchy is coming" length   (also spotlightScrollTablet / spotlightScrollMobile)
    spotlightSmooth  seconds of easing on that section (0 = locked to scrollbar, 1 = floaty)
 
    ---- HERO LOGO ----
@@ -36,9 +43,15 @@
                     ratio between the kinds of piece (same rule as the trail ratio)        */
 window.DT_CONFIG = {
   heroScroll: 380,
+  heroScrollTablet: 260,
+  heroScrollMobile: 200,
   heroSpeed: 1.5,
   mascotScroll: 330,
+  mascotScrollTablet: 240,
+  mascotScrollMobile: 180,
   spotlightScroll: 190,
+  spotlightScrollTablet: 150,
+  spotlightScrollMobile: 120,
   spotlightSmooth: 0.5,
 
   logoSize: 700,

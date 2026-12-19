@@ -429,3 +429,8 @@
 /* the pills layer covers the whole ring on desktop; let clicks pass through to the packet */
 .fl-pills { pointer-events: none; }
 .fl-pill { pointer-events: auto; }
+
+/* pinned screens use the large viewport height so mobile browsers never show a blank strip under them */
+@supports (height: 100lvh) {
+  .hero, .hero-pin, .ms-pin, .sp-pin { height: 100lvh; }
+}
