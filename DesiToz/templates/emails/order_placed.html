@@ -1,0 +1,14 @@
+{% extends "emails/base.html" %}
+{% block preheader %}We have your order {{ order.order_number }}. The kitchen has been told!{% endblock %}
+{% block kicker %}Order placed{% endblock %}
+{% block title %}Shukriya, {{ name }}!{% endblock %}
+{% block content %}
+<p style="margin:0 0 6px;font-size:17px;font-weight:700;">Your order is placed and the kitchen has been told.</p>
+<p style="margin:0 0 4px;">We will email you again as soon as it is confirmed, shipped and out for delivery.</p>
+{% include "emails/_order_meta.html" %}
+{% include "emails/_order_items.html" %}
+{% include "emails/_button.html" with button_url=track_url button_label="Track my order" %}
+{% endblock %}
+{% block after %}
+<p style="margin:8px 0 0;">{% if order.payment_method == "cod" %}Please keep &#8377;{{ order.total|floatformat:"-2" }} ready for the delivery partner.{% else %}We have received your payment. Shukriya!{% endif %}</p>
+{% endblock %}

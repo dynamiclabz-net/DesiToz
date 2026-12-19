@@ -1,0 +1,10 @@
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0 8px;">
+  <tr>
+    {% for s in tracker %}
+    <td align="center" valign="top" width="16%" style="padding:0 2px;">
+      <div style="width:34px;height:34px;line-height:30px;margin:0 auto;border-radius:50%;border:3px solid #4A0A07;font-size:15px;font-weight:800;text-align:center;{% if s.done %}background-color:#4A0A07;color:#FFC72C;{% elif s.current %}background-color:#E5302A;color:#FFF6E3;{% else %}background-color:#FFFFFF;color:#4A0A07;opacity:.5;{% endif %}">{% if s.done %}&#10003;{% else %}{{ forloop.counter }}{% endif %}</div>
+      <div style="margin-top:6px;font-size:11px;line-height:14px;font-weight:{% if s.current %}800{% else %}600{% endif %};{% if s.todo %}opacity:.55;{% endif %}">{{ s.label }}</div>
+    </td>
+    {% endfor %}
+  </tr>
+</table>

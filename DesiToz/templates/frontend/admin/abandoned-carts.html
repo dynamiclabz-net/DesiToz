@@ -1,0 +1,21 @@
+{% extends "frontend/admin/_base.html" %}
+{% load static %}
+{% block title %}Abandoned carts{% endblock %}
+{% block content %}
+<div class="ad-head">
+  <div><h1>Abandoned carts</h1><p>Carts with items that did not become an order. <span id="afterNote"></span></p></div>
+</div>
+<section class="ad-card mb-3"><div class="bd"><div class="row g-2 align-items-end">
+  <div class="col-md-5"><label class="form-label" for="fq">Search customer</label><input class="form-control" id="fq" placeholder="Name, phone or email"></div>
+  <div class="col-6 col-md-3"><label class="form-label" for="fwho">Who</label><select class="form-select" id="fwho"><option value="">Everyone</option><option value="user">Signed-in customers</option><option value="guest">Guest visitors</option></select></div>
+  <div class="col-6 col-md-3"><label class="form-label" for="fh">Idle for at least</label><select class="form-select" id="fh"><option value="">Store default</option><option value="0">Any time</option><option value="1">1 hour</option><option value="6">6 hours</option><option value="24">24 hours</option><option value="72">3 days</option><option value="168">7 days</option></select></div>
+</div></div></section>
+<section class="ad-card">
+  <div class="table-responsive"><table class="table table-hover">
+    <thead><tr><th>Customer</th><th>Contact</th><th>Items</th><th>Coupon</th><th>Last activity</th><th class="text-end">Cart value</th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+  <div class="bd border-top" id="pager"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin/admin_abandoned_carts.js' %}"></script>{% endblock %}
+{% block init_call %}AdminAbandonedInit("{{ csrf_token }}", { list: "{% url 'admin-abandoned-cart-api-list' %}" });{% endblock %}

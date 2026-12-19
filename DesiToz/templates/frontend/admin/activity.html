@@ -1,0 +1,20 @@
+{% extends "frontend/admin/_base.html" %}
+{% load static %}
+{% block title %}Activity log{% endblock %}
+{% block content %}
+<div class="ad-head"><div><h1>Activity log</h1><p>Who did what, and when. Sign-ins, orders, product and coupon changes, emails sent.</p></div></div>
+<section class="ad-card mb-3"><div class="bd"><div class="row g-2 align-items-end">
+  <div class="col-md-3"><label class="form-label" for="fq">Search</label><input class="form-control" id="fq" placeholder="Person, text or order"></div>
+  <div class="col-6 col-md-2"><label class="form-label" for="fm">Area</label><select class="form-select" id="fm"><option value="">All</option></select></div>
+  <div class="col-6 col-md-2"><label class="form-label" for="fr">Who</label><select class="form-select" id="fr"><option value="">Everyone</option><option value="admin">Admins</option><option value="customer">Customers</option></select></div>
+  <div class="col-6 col-md-2"><label class="form-label" for="fdf">From</label><input class="form-control" id="fdf" type="date"></div>
+  <div class="col-6 col-md-2"><label class="form-label" for="fdt">To</label><input class="form-control" id="fdt" type="date"></div>
+</div></div></section>
+<section class="ad-card">
+  <div class="table-responsive"><table class="table table-hover table-sm">
+    <thead><tr><th>When</th><th>Who</th><th>Area</th><th>Action</th><th>Details</th><th>IP</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="bd border-top" id="pager"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin/admin_activity.js' %}"></script>{% endblock %}
+{% block init_call %}AdminActivityInit("{{ csrf_token }}", { list: "{% url 'admin-activity-api-list' %}" });{% endblock %}

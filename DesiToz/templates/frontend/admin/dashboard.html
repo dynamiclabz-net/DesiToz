@@ -1,0 +1,58 @@
+{% extends "frontend/admin/_base.html" %}
+{% load static %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="ad-head">
+  <div><h1>Dashboard</h1><p>How the crunch is doing.</p></div>
+  <div class="d-flex gap-2"><a class="btn btn-dt btn-dt-yellow" href="{% url 'admin-orders-list' %}"><i class="bi bi-box-seam me-1"></i> Open orders</a></div>
+</div>
+
+<div class="row g-3 mb-3" id="stats">
+  <div class="col-6 col-xl-3"><div class="stat"><div class="ad-skel w-50"></div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat"><div class="ad-skel w-50"></div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat"><div class="ad-skel w-50"></div></div></div>
+  <div class="col-6 col-xl-3"><div class="stat"><div class="ad-skel w-50"></div></div></div>
+</div>
+
+<div class="row g-3 mb-3">
+  <div class="col-xl-8">
+    <section class="ad-card h-100">
+      <div class="hd"><span>Revenue, last 14 days</span><small class="text-secondary fw-normal" id="chartTotal"></small></div>
+      <div class="bd"><div class="bar-chart" id="chart" role="img" aria-label="Daily revenue for the last 14 days"></div><div class="bar-labels mt-1" id="chartLabels"></div></div>
+    </section>
+  </div>
+  <div class="col-xl-4">
+    <section class="ad-card h-100">
+      <div class="hd"><span>Orders by status</span></div>
+      <div class="bd" id="statusList"></div>
+    </section>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-xl-7">
+    <section class="ad-card">
+      <div class="hd"><span>Recent orders</span><a class="btn btn-sm btn-outline-secondary" href="{% url 'admin-orders-list' %}">See all</a></div>
+      <div class="table-responsive"><table class="table table-hover"><thead><tr><th>Order</th><th>Customer</th><th>Status</th><th class="text-end">Total</th></tr></thead><tbody id="recent"></tbody></table></div>
+    </section>
+  </div>
+  <div class="col-xl-5">
+    <section class="ad-card mb-3">
+      <div class="hd"><span>Top flavours</span></div>
+      <div class="bd" id="top"></div>
+    </section>
+    <section class="ad-card">
+      <div class="hd"><span>Low stock</span></div>
+      <div class="bd" id="low"></div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin/admin_dashboard.js' %}"></script>{% endblock %}
+{% block init_call %}AdminDashboardInit("{{ csrf_token }}", {
+  dashboard: "{% url 'admin-dashboard-api-list' %}",
+  orders: "{% url 'admin-orders-list' %}",
+  orderDetail: "{% url 'admin-order-detail-detail' '__ID__' %}",
+  abandoned: "{% url 'admin-abandoned-carts-list' %}",
+  products: "{% url 'admin-products-list' %}"
+});{% endblock %}

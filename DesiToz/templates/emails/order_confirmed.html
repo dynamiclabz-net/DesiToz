@@ -1,0 +1,14 @@
+{% extends "emails/base.html" %}
+{% block preheader %}Order {{ order.order_number }} is confirmed. Time to pack your crunch.{% endblock %}
+{% block kicker %}Confirmed{% endblock %}
+{% block title %}It is confirmed, {{ name }}!{% endblock %}
+{% block content %}
+<p style="margin:0 0 6px;font-size:17px;font-weight:700;">Order {{ order.order_number }} is confirmed. We are packing your crunch now.</p>
+{% include "emails/_tracker.html" %}
+{% include "emails/_order_meta.html" %}
+{% include "emails/_order_items.html" %}
+{% include "emails/_button.html" with button_url=track_url button_label="Track my order" %}
+{% endblock %}
+{% block after %}
+<p style="margin:8px 0 0;">Your invoice is attached to this email as a PDF.</p>
+{% endblock %}

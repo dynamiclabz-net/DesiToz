@@ -1,0 +1,18 @@
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:18px 0 6px;">
+  <tr>
+    <td class="stack" width="50%" valign="top" style="padding:0 6px 10px 0;">
+      <div style="border:2px solid #4A0A07;border-radius:16px;background-color:#FFFFFF;padding:14px 16px;font-size:14px;line-height:21px;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#E5302A;">Order</div>
+        <strong style="font-size:16px;">{{ order.order_number }}</strong><br>
+        {{ order.created_at|date:"j M Y" }}<br>
+        {{ pay_label }}
+      </div>
+    </td>
+    <td class="stack" width="50%" valign="top" style="padding:0 0 10px 6px;">
+      <div style="border:2px solid #4A0A07;border-radius:16px;background-color:#FFFFFF;padding:14px 16px;font-size:14px;line-height:21px;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#E5302A;">Delivering to</div>
+        {% for line in address_lines %}{% if forloop.first %}<strong>{{ line }}</strong>{% else %}<br>{{ line }}{% endif %}{% endfor %}
+      </div>
+    </td>
+  </tr>
+</table>

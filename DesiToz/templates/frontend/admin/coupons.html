@@ -1,0 +1,21 @@
+{% extends "frontend/admin/_base.html" %}
+{% load static %}
+{% block title %}Coupons{% endblock %}
+{% block content %}
+<div class="ad-head">
+  <div><h1>Coupons</h1><p>Promo codes customers type into the cart or checkout.</p></div>
+  <button class="btn btn-dt" type="button" id="addCoupon"><i class="bi bi-plus-lg me-1"></i> New coupon</button>
+</div>
+<section class="ad-card mb-3"><div class="bd"><div class="row g-2">
+  <div class="col-md-6"><label class="form-label" for="fq">Search</label><input class="form-control" id="fq" placeholder="Code or description"></div>
+  <div class="col-md-3"><label class="form-label" for="fs">Show</label><select class="form-select" id="fs"><option value="">All</option><option value="active">Active now</option><option value="expired">Expired</option><option value="inactive">Switched off</option></select></div>
+</div></div></section>
+<section class="ad-card">
+  <div class="table-responsive"><table class="table table-hover">
+    <thead><tr><th>Code</th><th>Discount</th><th>Rules</th><th>Used</th><th>Valid</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+  <div class="bd border-top" id="pager"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin/admin_coupons.js' %}"></script>{% endblock %}
+{% block init_call %}AdminCouponsInit("{{ csrf_token }}", { list: "{% url 'admin-coupon-api-list' %}", item: "{% url 'admin-coupon-api-detail' '__ID__' %}" });{% endblock %}

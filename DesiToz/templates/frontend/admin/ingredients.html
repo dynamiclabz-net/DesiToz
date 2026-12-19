@@ -1,0 +1,13 @@
+{% extends "frontend/admin/_base.html" %}
+{% load static %}
+{% block title %}Ingredient art{% endblock %}
+{% block content %}
+<div class="ad-head">
+  <div><h1>Ingredient art</h1><p>The pictures that float around the packs and the homepage. Products pick from this library.</p></div>
+  <button class="btn btn-dt" type="button" id="addIng"><i class="bi bi-plus-lg me-1"></i> Upload picture</button>
+</div>
+<section class="ad-card mb-3"><div class="bd"><div class="row g-2"><div class="col-md-5"><label class="form-label" for="fq">Search</label><input class="form-control" id="fq" placeholder="Name or URL name"></div></div></div></section>
+<div class="row g-3" id="grid"></div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin/admin_ingredients.js' %}"></script>{% endblock %}
+{% block init_call %}AdminIngredientsInit("{{ csrf_token }}", { list: "{% url 'ingredient-api-list' %}", item: "{% url 'ingredient-api-detail' '__ID__' %}" });{% endblock %}

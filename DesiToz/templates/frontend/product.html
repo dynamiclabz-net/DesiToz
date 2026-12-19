@@ -1,0 +1,124 @@
+{% extends "frontend/_base.html" %}
+{% load static %}
+{% block title %}Shop Desitoz Makhana &amp; Millet Chips | 5 Flavours, 80 g{% endblock %}
+{% block head_extra %}
+  <meta name="description" content="Shop all 5 Desitoz flavours: Achari, Cream &amp; Onion, Dahi Papdi Chaat, Cheese &amp; Tomato and Masala Magic. Makhana &amp; millet chips, roasted not fried, no palm oil, no maida. 80 g pouch from Rs. 99.">
+  <meta name="keywords" content="buy Desitoz chips, makhana chips online, millet chips online, roasted chips 80 g, Desitoz flavours, Achari, Masala Magic, Cream &amp; Onion">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Desitoz">
+  <link rel="canonical" href="{{ SITE_URL }}/product">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Desitoz">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="{{ SITE_URL }}/product">
+  <meta property="og:title" content="Shop Desitoz Makhana &amp; Millet Chips | 5 Flavours, 80 g">
+  <meta property="og:description" content="Shop all 5 Desitoz flavours: Achari, Cream &amp; Onion, Dahi Papdi Chaat, Cheese &amp; Tomato and Masala Magic. Makhana &amp; millet chips, roasted not fried, no palm oil, no maida. 80 g pouch from Rs. 99.">
+  <meta property="og:image" content="{{ SITE_URL }}{% static 'img/brand/og-image.jpg' %}">
+  <meta property="og:image:secure_url" content="{{ SITE_URL }}{% static 'img/brand/og-image.jpg' %}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Desitoz makhana and millet chips: five flavour packs (Achari, Cream &amp; Onion, Dahi Papdi Chaat, Cheese &amp; Tomato, Masala Magic) with the Desitoz logo and ingredients">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shop Desitoz Makhana &amp; Millet Chips | 5 Flavours, 80 g">
+  <meta name="twitter:description" content="Shop all 5 Desitoz flavours: Achari, Cream &amp; Onion, Dahi Papdi Chaat, Cheese &amp; Tomato and Masala Magic. Makhana &amp; millet chips, roasted not fried, no palm oil, no maida. 80 g pouch from Rs. 99.">
+  <meta name="twitter:image" content="{{ SITE_URL }}{% static 'img/brand/og-image.jpg' %}">
+  <meta name="twitter:image:alt" content="Desitoz makhana and millet chips: five flavour packs (Achari, Cream &amp; Onion, Dahi Papdi Chaat, Cheese &amp; Tomato, Masala Magic) with the Desitoz logo and ingredients">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ItemList", "name": "Desitoz Makhana & Millet Chips", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Product", "name": "Achari Makhana & Millet Chips (80 g)", "description": "Tangy, spicy achari pickle masala. Roasted, not fried. No palm oil, no maida.", "image": "{{ SITE_URL }}{% static 'img/packets/achari.webp' %}", "brand": {"@type": "Brand", "name": "Desitoz"}, "url": "{{ SITE_URL }}/product?f=achari", "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "99", "availability": "https://schema.org/InStock", "url": "{{ SITE_URL }}/product?f=achari"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "Cream & Onion Makhana & Millet Chips (80 g)", "description": "Creamy, tangy cream and onion seasoning. Roasted, not fried. No palm oil, no maida.", "image": "{{ SITE_URL }}{% static 'img/packets/creamonion.webp' %}", "brand": {"@type": "Brand", "name": "Desitoz"}, "url": "{{ SITE_URL }}/product?f=creamonion", "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "99", "availability": "https://schema.org/InStock", "url": "{{ SITE_URL }}/product?f=creamonion"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Product", "name": "Dahi Papdi Chaat Makhana & Millet Chips (80 g)", "description": "Cool, chatpata dahi papdi chaat seasoning. Roasted, not fried. No palm oil, no maida.", "image": "{{ SITE_URL }}{% static 'img/packets/dahipapdi.webp' %}", "brand": {"@type": "Brand", "name": "Desitoz"}, "url": "{{ SITE_URL }}/product?f=dahipapdi", "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "99", "availability": "https://schema.org/InStock", "url": "{{ SITE_URL }}/product?f=dahipapdi"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Product", "name": "Cheese & Tomato Makhana & Millet Chips (80 g)", "description": "Cheesy tomato seasoning. Roasted, not fried. No palm oil, no maida.", "image": "{{ SITE_URL }}{% static 'img/packets/cheesetomato.webp' %}", "brand": {"@type": "Brand", "name": "Desitoz"}, "url": "{{ SITE_URL }}/product?f=cheesetomato", "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "99", "availability": "https://schema.org/InStock", "url": "{{ SITE_URL }}/product?f=cheesetomato"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Product", "name": "Masala Magic Makhana & Millet Chips (80 g)", "description": "Bold, teekha masala dabba seasoning. Roasted, not fried. No palm oil, no maida.", "image": "{{ SITE_URL }}{% static 'img/packets/masala.webp' %}", "brand": {"@type": "Brand", "name": "Desitoz"}, "url": "{{ SITE_URL }}/product?f=masala", "offers": {"@type": "Offer", "priceCurrency": "INR", "price": "99", "availability": "https://schema.org/InStock", "url": "{{ SITE_URL }}/product?f=masala"}}}]}</script>
+  <link rel="icon" href="{% static 'img/brand/mascot.webp' %}" type="image/webp">
+{% endblock %}
+{% block css %}
+  <link href="{% static 'css/shop.css' %}" rel="stylesheet">
+{% endblock %}
+{% block page_id %}product{% endblock %}
+{% block content %}
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main" class="pd">
+    <section class="pd-hero" id="pdHero" aria-labelledby="pdName">
+      <div class="pd-bg" aria-hidden="true"><div class="pd-bg-a" id="pdBgA"></div><div class="pd-bg-b" id="pdBgB"></div><div class="pd-dots"></div><div class="pd-ghost" id="pdGhost"></div></div>
+      <div class="pd-floaters" id="pdFloaters" aria-hidden="true"></div>
+      <div class="container-xl">
+        <nav class="pd-crumbs" aria-label="Breadcrumb"><a href="{% url 'home-list' %}" data-wipe>Home</a><i class="bi bi-chevron-right"></i><a href="{% url 'product-list' %}" id="bcShop">Shop</a><i class="bi bi-chevron-right"></i><span id="bcName" aria-current="page">Pick a flavour</span></nav>
+        <div class="row g-4 g-xl-5 align-items-center">
+          <div class="col-lg-6">
+            <div class="pd-stage" id="pdStage">
+              <div class="pd-halo" aria-hidden="true"></div>
+              <div class="pd-orbit" id="pdOrbit" aria-hidden="true"></div>
+              <div class="pd-packet-wrap" id="pdPacketWrap"><img class="pd-packet" id="pdPacket" src="{% static 'img/packets/achari.webp' %}" width="760" height="1025" alt=""></div>
+              <div class="pd-fan" id="pdFan" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="pd-info" id="pdInfo">
+              <div class="pd-tags" id="pdTags"></div>
+              <p class="pd-sub" id="pdSub">Makhana &amp; millet chips &middot; 80 g</p>
+              <h1 id="pdName">Pick your flavour</h1>
+              <div class="pd-price"><span id="pdPrice"></span><small>Inclusive of all taxes</small></div>
+              <p class="pd-desc" id="pdDesc"></p>
+              <div class="pd-taste" id="pdTaste"></div>
+              <p class="pd-label" id="pdFlavLabel">Choose flavour</p>
+              <div class="pd-flav" id="pdFlav" role="group" aria-labelledby="pdFlavLabel"></div>
+              <div class="pd-buy" id="pdBuy">
+                <div class="qty qty-lg" role="group" aria-label="Quantity"><button type="button" id="qMinus" aria-label="Decrease quantity">&minus;</button><output id="qVal" aria-live="polite">1</output><button type="button" id="qPlus" aria-label="Increase quantity">+</button></div>
+                <button class="btn-dt btn-dt-lg" type="button" id="pdAdd"><i class="bi bi-bag-plus-fill"></i> <span>Add to cart</span></button>
+                <button class="btn-dt btn-dt-ink btn-dt-lg" type="button" id="pdNow">Buy now</button>
+              </div>
+              <div class="pd-perks"><span><i class="bi bi-fire"></i> Roasted, not fried</span><span><i class="bi bi-droplet-half"></i> No palm oil</span><span><i class="bi bi-ban"></i> No maida</span></div>
+              <p class="pd-ship"><i class="bi bi-truck"></i> Free delivery on orders above <span id="freeAt"></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pd-section" aria-labelledby="factsTitle">
+      <div class="container-xl">
+        <h2 id="factsTitle">Straight from the label</h2>
+        <div class="row g-4" id="pdFacts"></div>
+      </div>
+    </section>
+
+    <section class="pd-section pt-0" aria-labelledby="insideTitle" id="insideSec">
+      <div class="container-xl">
+        <h2 id="insideTitle">What&apos;s in the flavour</h2>
+        <div class="inside" id="pdInside"></div>
+      </div>
+    </section>
+
+    <section class="pd-section pt-0" aria-labelledby="detailsTitle">
+      <div class="container-xl">
+        <h2 id="detailsTitle">The fine print</h2>
+        <div class="accordion pd-acc" id="pdAcc">
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#acc1" aria-expanded="true" aria-controls="acc1">Nutrition information</button></h3>
+            <div id="acc1" class="accordion-collapse collapse show" data-bs-parent="#pdAcc"><div class="accordion-body"><p class="mb-2">The complete nutrition table (per 100 g and per serve) is printed on the back of every Desitoz pouch.</p><table class="nutri" id="pdNutri"><tbody></tbody></table></div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc2" aria-expanded="false" aria-controls="acc2">Ingredients</button></h3>
+            <div id="acc2" class="accordion-collapse collapse" data-bs-parent="#pdAcc"><div class="accordion-body">A roasted makhana &amp; millet chip with <span id="accFlav">flavour</span> seasoning. The full ingredient list and allergen information are printed on the back of the pack.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc3" aria-expanded="false" aria-controls="acc3">Storage &amp; freshness</button></h3>
+            <div id="acc3" class="accordion-collapse collapse" data-bs-parent="#pdAcc"><div class="accordion-body">Keep the pouch in a cool, dry place away from direct sunlight. Once opened, seal it tight (or just finish it &mdash; we won&apos;t judge) to keep the crunch.</div></div></div>
+          <div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#acc4" aria-expanded="false" aria-controls="acc4">Shipping &amp; returns</button></h3>
+            <div id="acc4" class="accordion-collapse collapse" data-bs-parent="#pdAcc"><div class="accordion-body">Free delivery above <span class="free-at"></span>; a flat <span id="shipFee"></span> fee applies below that. Received a damaged pouch? Write to <a href="mailto:hello@desitoz.com">hello@desitoz.com</a> with a photo and we&apos;ll make it right.</div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pd-section pt-0" aria-labelledby="relTitle">
+      <div class="container-xl">
+        <h2 id="relTitle">Hungry for more?</h2>
+        <div class="row g-4" id="pdRelated"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="pd-sticky" id="pdSticky">
+    <div><b id="stName"></b><small id="stPrice"></small></div>
+    <button class="btn-dt" type="button" id="stAdd"><i class="bi bi-bag-plus-fill"></i> Add to cart</button>
+  </div>
+
+  <div id="siteFooter"></div>
+{% endblock %}
+{% block page_scripts %}
+  <script src="{% static 'js/product.js' %}"></script>
+{% endblock %}
+{% block init_call %}window.ProductInit("{{ csrf_token }}", DT_BOOT.urls);{% endblock %}

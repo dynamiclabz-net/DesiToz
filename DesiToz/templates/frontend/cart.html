@@ -1,0 +1,60 @@
+{% extends "frontend/_base.html" %}
+{% load static %}
+{% block title %}Your cart | Desitoz{% endblock %}
+{% block head_extra %}
+  <meta name="description" content="Review your Desitoz makhana & millet chips before checkout.">
+  <link rel="icon" href="{% static 'img/brand/mascot.webp' %}" type="image/webp">
+{% endblock %}
+{% block css %}
+  <link href="{% static 'css/shop.css' %}" rel="stylesheet">
+{% endblock %}
+{% block page_id %}cart{% endblock %}
+{% block content %}
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="page-pad">
+    <div class="container-xl">
+      <ol class="steps" aria-label="Checkout progress">
+        <li class="is-on"><b>1</b> Cart</li><li><b>2</b> Details</li><li><b>3</b> Payment</li><li><b>4</b> Done</li>
+      </ol>
+      <h1 class="page-title">Your snack stash</h1>
+      <p class="page-sub" id="cartSub"></p>
+
+      <div id="cartWrap" class="row g-4 g-xl-5">
+        <div class="col-lg-8">
+          <div class="panel ship" id="shipBox">
+            <p id="shipMsg" aria-live="polite"></p>
+            <div class="ship-track"><div class="ship-fill" id="shipFill"></div><div class="ship-mas" id="shipMas"><img src="{% static 'img/brand/mascot.webp' %}" alt="" width="46" height="62"></div></div>
+          </div>
+          <div id="cartList"></div>
+          <div class="upsell" id="upsell"></div>
+        </div>
+        <div class="col-lg-4">
+          <aside class="panel sum" aria-labelledby="sumTitle">
+            <h2 class="h5 text-uppercase" id="sumTitle" style="font-family:var(--display)">Order summary</h2>
+            <div class="promo"><label class="visually-hidden" for="promoIn">Promo code</label><input id="promoIn" type="text" placeholder="Promo code" autocomplete="off" maxlength="14"><button class="btn-dt btn-dt-sm btn-dt-yellow" id="promoBtn" type="button">Apply</button></div>
+            <p class="promo-msg" id="promoMsg" role="status">Have a promo code? Pop it in above.</p>
+            <div class="sum-row"><span>Subtotal</span><span id="sSub"></span></div>
+            <div class="sum-row" id="sDiscRow"><span>Discount <small id="sCode"></small></span><span id="sDisc"></span></div>
+            <div class="sum-row"><span>Delivery</span><span id="sShip"></span></div>
+            <div class="sum-row total"><span>Total</span><span id="sTotal"></span></div>
+            <a class="btn-dt btn-dt-lg btn-dt-block mt-3" href="{% url 'checkout-list' %}" data-wipe>Checkout <i class="bi bi-arrow-right-circle-fill"></i></a>
+            <a class="d-block text-center mt-3 fw-bold" href="{% url 'product-list' %}" data-wipe>Keep shopping</a>
+          </aside>
+        </div>
+      </div>
+
+      <div id="cartEmpty" class="empty d-none">
+        <img src="{% static 'img/brand/mascot.webp' %}" alt="" width="140" height="188">
+        <h2>Stash khaali hai!</h2>
+        <p class="mb-4">Abhi tak koi packet nahi. Chalo, flavour choose karo.</p>
+        <a class="btn-dt btn-dt-lg" href="{% url 'product-list' %}" data-wipe>Pick a flavour</a>
+      </div>
+    </div>
+  </main>
+  <div id="siteFooter"></div>
+{% endblock %}
+{% block page_scripts %}
+  <script src="{% static 'js/cart.js' %}"></script>
+{% endblock %}
+{% block init_call %}window.CartInit("{{ csrf_token }}", DT_BOOT.urls);{% endblock %}

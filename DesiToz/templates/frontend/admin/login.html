@@ -1,0 +1,47 @@
+{% load static %}<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin sign in | Desitoz</title>
+  <link rel="icon" href="{% static 'img/brand/mascot.webp' %}" type="image/webp">
+  <script>(function(){try{if(localStorage.getItem('dt-admin-theme')==='dark'){document.documentElement.setAttribute('data-bs-theme','dark');}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Bowlby+One&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="{% static 'css/admin.css' %}" rel="stylesheet">
+</head>
+<body class="ad">
+  <main class="ad-login">
+    <form class="box" id="loginForm" novalidate>
+      <img class="wm" src="{% static 'img/email/wordmark.png' %}" alt="Desitoz">
+      <p class="text-center fw-bold text-uppercase mb-4" style="letter-spacing:2px;font-size:12px;color:var(--ad-muted)">Admin panel</p>
+      <div class="alert alert-danger py-2 d-none" id="loginErr" role="alert"></div>
+      <div class="mb-3">
+        <label class="form-label" for="mobile">Mobile number</label>
+        <div class="input-group"><span class="input-group-text">+91</span><input class="form-control" id="mobile" inputmode="numeric" maxlength="10" autocomplete="username" placeholder="98765 43210" required></div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="password">Password</label>
+        <div class="input-group">
+          <input class="form-control" id="password" type="password" autocomplete="current-password" required>
+          <button class="btn btn-outline-secondary" type="button" id="togglePw" aria-label="Show password"><i class="bi bi-eye"></i></button>
+        </div>
+      </div>
+      <button class="btn btn-dt w-100 py-2" type="submit" id="loginBtn">Sign in</button>
+      <p class="text-center small mt-3 mb-0" style="color:var(--ad-muted)">Customers sign in on the <a href="{% url 'account-list' %}">storefront</a> with an OTP.</p>
+      <div class="text-center mt-2"><button class="btn btn-sm btn-link" type="button" id="adTheme">Switch light / dark</button></div>
+    </form>
+  </main>
+  <script src="{% static 'js/api_caller.js' %}"></script>
+  <script src="{% static 'js/admin/admin_login.js' %}"></script>
+  <script>
+    window.onload = function () {
+      AdminLoginInit("{{ csrf_token }}", "{% url 'admin-auth-api-list' %}", "{% url 'admin-dashboard-list' %}");
+    };
+  </script>
+</body>
+</html>

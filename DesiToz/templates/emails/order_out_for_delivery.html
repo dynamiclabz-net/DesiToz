@@ -1,0 +1,20 @@
+{% extends "emails/base.html" %}
+{% block preheader %}Your Desitoz order {{ order.order_number }} is out for delivery today.{% endblock %}
+{% block kicker %}On the way{% endblock %}
+{% block title %}Out for delivery!{% endblock %}
+{% block content %}
+<p style="margin:0 0 6px;font-size:17px;font-weight:700;">Hold tight, {{ name }}. Your delivery partner is heading to you.</p>
+<p style="margin:0 0 4px;">Please keep your phone nearby so the delivery partner can reach you.{% if order.payment_method == "cod" %} Keep &#8377;{{ order.total|floatformat:"-2" }} ready for cash on delivery.{% endif %}</p>
+{% include "emails/_tracker.html" %}
+{% if shipment %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 10px;border:2px dashed #4A0A07;border-radius:16px;background-color:#FFFFFF;">
+  <tr><td style="padding:12px 16px;font-size:14px;line-height:22px;">
+    {% if shipment.courier_name %}<strong>Courier:</strong> {{ shipment.courier_name }}<br>{% endif %}
+    {% if shipment.awb %}<strong>Tracking ID:</strong> {{ shipment.awb }}<br>{% endif %}
+    {% if shipment.tracking_url %}<a href="{{ shipment.tracking_url }}" style="font-weight:700;">Track with the courier</a>{% endif %}
+  </td></tr>
+</table>
+{% endif %}
+{% include "emails/_order_meta.html" %}
+{% include "emails/_button.html" with button_url=track_url button_label="Track my order" %}
+{% endblock %}

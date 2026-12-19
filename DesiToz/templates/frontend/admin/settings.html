@@ -1,0 +1,48 @@
+{% extends "frontend/admin/_base.html" %}
+{% load static %}
+{% block title %}Store settings{% endblock %}
+{% block content %}
+<div class="ad-head"><div><h1>Store settings</h1><p>Change money rules and brand copy without a developer. The storefront reads these live.</p></div></div>
+<form id="sf" novalidate>
+  <div class="row g-3">
+    <div class="col-xl-6">
+      <section class="ad-card mb-3"><div class="hd">Payments &amp; delivery</div><div class="bd"><div class="row g-3">
+        <div class="col-md-6"><label class="form-label" for="onlineDiscountPercent">Online payment discount (%)</label><input class="form-control" id="onlineDiscountPercent" name="onlineDiscountPercent" type="number" min="0" max="100" step="0.5"><div class="form-text">Taken off when the customer pays online. 0 turns the discount off.</div></div>
+        <div class="col-md-6"><label class="form-label" for="maxQtyPerItem">Max packets per flavour</label><input class="form-control" id="maxQtyPerItem" name="maxQtyPerItem" type="number" min="1" max="200"></div>
+        <div class="col-md-6"><label class="form-label" for="freeShippingAbove">Free delivery above (&#8377;)</label><input class="form-control" id="freeShippingAbove" name="freeShippingAbove" type="number" min="0"></div>
+        <div class="col-md-6"><label class="form-label" for="shippingFee">Delivery fee (&#8377;)</label><input class="form-control" id="shippingFee" name="shippingFee" type="number" min="0"><div class="form-text">Flat fee. No PIN code pricing.</div></div>
+        <div class="col-md-6"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="onlinePaymentEnabled" name="onlinePaymentEnabled"><label class="form-check-label" for="onlinePaymentEnabled">Online payment available</label></div></div>
+        <div class="col-md-6"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="codEnabled" name="codEnabled"><label class="form-check-label" for="codEnabled">Cash on delivery available</label></div></div>
+      </div></div></section>
+      <section class="ad-card mb-3"><div class="hd">Order handling</div><div class="bd"><div class="row g-3">
+        <div class="col-12"><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="autoApproveOrders" name="autoApproveOrders"><label class="form-check-label fw-bold" for="autoApproveOrders">Approve every new order automatically</label></div><div class="form-text">Off: you approve each order (or all at once) in Orders, then choose shipping. On: new orders skip straight to Confirmed and the customer gets the confirmation email with the invoice.</div></div>
+        <div class="col-md-6"><label class="form-label" for="abandonedCartAfterHours">Cart counts as abandoned after (hours)</label><input class="form-control" id="abandonedCartAfterHours" name="abandonedCartAfterHours" type="number" min="1"></div>
+      </div></div></section>
+    </div>
+    <div class="col-xl-6">
+      <section class="ad-card mb-3"><div class="hd">Brand copy</div><div class="bd"><div class="row g-3">
+        <div class="col-md-6"><label class="form-label" for="brandName">Brand name</label><input class="form-control" id="brandName" name="brandName"></div>
+        <div class="col-md-6"><label class="form-label" for="companyName">Company</label><input class="form-control" id="companyName" name="companyName"></div>
+        <div class="col-md-6"><label class="form-label" for="supportEmail">Support email</label><input class="form-control" id="supportEmail" name="supportEmail" type="email"></div>
+        <div class="col-md-6"><label class="form-label" for="supportWhatsapp">Support WhatsApp</label><div class="input-group"><span class="input-group-text">+91</span><input class="form-control" id="supportWhatsapp" name="supportWhatsapp" maxlength="10"></div></div>
+        <div class="col-md-6"><label class="form-label" for="idea">Big idea line</label><input class="form-control" id="idea" name="idea"></div>
+        <div class="col-md-6"><label class="form-label" for="packLine">Pack line</label><input class="form-control" id="packLine" name="packLine"></div>
+        <div class="col-md-6"><label class="form-label" for="hashtag">Hashtag</label><input class="form-control" id="hashtag" name="hashtag"></div>
+        <div class="col-12"><label class="form-label" for="about">About (footer)</label><textarea class="form-control" id="about" name="about" rows="3"></textarea></div>
+      </div></div></section>
+      <section class="ad-card"><div class="hd">Invoice &amp; tax</div><div class="bd"><div class="row g-3">
+        <div class="col-md-6"><label class="form-label" for="legalName">Legal name</label><input class="form-control" id="legalName" name="legalName"></div>
+        <div class="col-md-6"><label class="form-label" for="gstin">GSTIN</label><input class="form-control" id="gstin" name="gstin" maxlength="20"></div>
+        <div class="col-md-6"><label class="form-label" for="fssaiNumber">FSSAI number</label><input class="form-control" id="fssaiNumber" name="fssaiNumber"></div>
+        <div class="col-md-3"><label class="form-label" for="invoicePrefix">Invoice prefix</label><input class="form-control" id="invoicePrefix" name="invoicePrefix" maxlength="10"></div>
+        <div class="col-md-3"><label class="form-label" for="defaultGstRate">Default GST %</label><input class="form-control" id="defaultGstRate" name="defaultGstRate" type="number" min="0" step="0.5"></div>
+        <div class="col-md-6"><label class="form-label" for="businessState">Business state</label><input class="form-control" id="businessState" name="businessState"><div class="form-text">Decides CGST+SGST (same state) or IGST.</div></div>
+        <div class="col-12"><label class="form-label" for="businessAddress">Business address</label><textarea class="form-control" id="businessAddress" name="businessAddress" rows="2"></textarea></div>
+      </div></div></section>
+    </div>
+  </div>
+  <div class="sticky-actions mt-3 d-flex gap-2"><button class="btn btn-dt px-4" type="submit" id="save">Save settings</button></div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin/admin_settings.js' %}"></script>{% endblock %}
+{% block init_call %}AdminSettingsInit("{{ csrf_token }}", { settings: "{% url 'admin-setting-api-detail' 'me' %}", list: "{% url 'admin-setting-api-list' %}" });{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "emails/base.html" %}
+{% block preheader %}Delivered! Your crunch has arrived. Enjoy, {{ name }}.{% endblock %}
+{% block kicker %}Delivered{% endblock %}
+{% block title %}Delivered. Enjoy the crunch!{% endblock %}
+{% block content %}
+<p style="margin:0 0 6px;font-size:17px;font-weight:700;">Order {{ order.order_number }} has reached you, {{ name }}. Shabaash!</p>
+<p style="margin:0 0 4px;">Open a pack, hear that crunch and tell us which flavour won. Tag us with <strong>{{ hashtag }}</strong>.</p>
+{% include "emails/_tracker.html" %}
+{% include "emails/_order_items.html" %}
+{% include "emails/_button.html" with button_url=shop_url button_label="Order more crunch" %}
+{% endblock %}
+{% block after %}
+<p style="margin:8px 0 0;">Something not right with your order? Reply to this email and we will sort it out.</p>
+{% endblock %}

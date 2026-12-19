@@ -1,0 +1,12 @@
+Django>=5.1,<5.3
+djangorestframework>=3.15
+Pillow>=10.4
+reportlab>=4.2
+resend>=2.4
+requests>=2.32
+python-dotenv>=1.0
+whitenoise>=6.7
+gunicorn>=23.0
+# optional (only when you move off SQLite):
+# psycopg2-binary
+# dj-database-url

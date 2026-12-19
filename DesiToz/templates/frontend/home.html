@@ -1,0 +1,298 @@
+{% extends "frontend/_base.html" %}
+{% load static %}
+{% block title %}Desitoz | Roasted Makhana &amp; Millet Chips. Loud, but still desi.{% endblock %}
+{% block head_extra %}
+  <meta name="description" content="Desitoz makhana &amp; millet chips in 5 loud desi flavours: Achari, Cream &amp; Onion, Dahi Papdi Chaat, Cheese &amp; Tomato and Masala Magic. Roasted, not fried. No palm oil, no maida. #HarFlavourEkKhel">
+  <meta name="keywords" content="Desitoz, makhana chips, millet chips, roasted chips, healthy chips India, no palm oil snacks, no maida snacks, achari chips, masala chips, HarFlavourEkKhel">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Desitoz">
+  <link rel="canonical" href="{{ SITE_URL }}/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Desitoz">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:url" content="{{ SITE_URL }}/">
+  <meta property="og:title" content="Desitoz | Roasted Makhana &amp; Millet Chips. Loud, but still desi.">
+  <meta property="og:description" content="Desitoz makhana &amp; millet chips in 5 loud desi flavours: Achari, Cream &amp; Onion, Dahi Papdi Chaat, Cheese &amp; Tomato and Masala Magic. Roasted, not fried. No palm oil, no maida. #HarFlavourEkKhel">
+  <meta property="og:image" content="{{ SITE_URL }}{% static 'img/brand/og-image.jpg' %}">
+  <meta property="og:image:secure_url" content="{{ SITE_URL }}{% static 'img/brand/og-image.jpg' %}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Desitoz makhana and millet chips: five flavour packs (Achari, Cream &amp; Onion, Dahi Papdi Chaat, Cheese &amp; Tomato, Masala Magic) with the Desitoz logo and ingredients">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Desitoz | Roasted Makhana &amp; Millet Chips. Loud, but still desi.">
+  <meta name="twitter:description" content="Desitoz makhana &amp; millet chips in 5 loud desi flavours: Achari, Cream &amp; Onion, Dahi Papdi Chaat, Cheese &amp; Tomato and Masala Magic. Roasted, not fried. No palm oil, no maida. #HarFlavourEkKhel">
+  <meta name="twitter:image" content="{{ SITE_URL }}{% static 'img/brand/og-image.jpg' %}">
+  <meta name="twitter:image:alt" content="Desitoz makhana and millet chips: five flavour packs (Achari, Cream &amp; Onion, Dahi Papdi Chaat, Cheese &amp; Tomato, Masala Magic) with the Desitoz logo and ingredients">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "{{ SITE_URL }}/#org", "name": "Desitoz", "url": "{{ SITE_URL }}/", "logo": "{{ SITE_URL }}{% static 'img/brand/logo.webp' %}", "slogan": "Loud, but still desi.", "description": "Roasted makhana and millet chips with loud desi flavours. Roasted, not fried. No palm oil. No maida."}, {"@type": "WebSite", "@id": "{{ SITE_URL }}/#site", "url": "{{ SITE_URL }}/", "name": "Desitoz", "publisher": {"@id": "{{ SITE_URL }}/#org"}, "inLanguage": "en-IN"}]}</script>
+  <link rel="icon" href="{% static 'img/brand/mascot.webp' %}" type="image/webp">
+{% endblock %}
+{% block css %}
+
+{% endblock %}
+{% block page_id %}home{% endblock %}
+{% block content %}
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <main id="main">
+    <!-- 1 · HERO: the Desitoz explosion -->
+    <section id="hero" class="hero" aria-label="Desitoz makhana and millet chips">
+      <div class="hero-pin">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div class="hero-els" aria-hidden="true"></div>
+        <div class="hero-specks" aria-hidden="true"></div>
+        <div class="hero-pile" aria-hidden="true"></div>
+        <h1 class="visually-hidden">Desitoz — makhana and millet chips. Roasted, not fried.</h1>
+        <div class="hero-logo"><img src="{% static 'img/brand/logo.webp' %}" width="1000" height="789" alt="Desitoz logo" fetchpriority="high"></div>
+        <div class="hero-fan" id="heroFan"></div>
+        <div class="hero-copy">
+          <p class="hero-kicker">Loud, but still desi. Roasted, not fried.</p>
+          <div class="hero-ctas">
+            <a class="btn-dt btn-dt-lg" href="#flavours">Explore flavours</a>
+            <a class="btn-dt btn-dt-yellow btn-dt-lg" href="{% url 'product-list' %}" data-wipe>Shop now</a>
+          </div>
+        </div>
+        <div class="hero-sticker hs-1" aria-hidden="true">Roasted<br>not fried</div>
+        <div class="hero-sticker hs-2" aria-hidden="true">No palm oil<br>No maida</div>
+        <div class="hero-mascot" aria-hidden="true">
+          <div class="hm-bubble" id="heroBubble">Oye! Scroll karo!</div>
+          <img src="{% static 'img/brand/mascot.webp' %}" width="200" height="268" alt="">
+        </div>
+        <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i class="bi bi-chevron-double-down"></i></div>
+      </div>
+    </section>
+
+    <!-- strips -->
+    <div class="strip-wrap" aria-hidden="true">
+      <div class="strip-stack">
+        <div class="strip strip-a" data-strip="Desi taste.|Crazy crunch.|Protein power."></div>
+        <div class="strip strip-b" data-strip="Loud, but still desi|Makhana + millet|Roasted not fried|Bhook lagi?"></div>
+      </div>
+    </div>
+
+    <!-- 2 · FLAVOUR SELECTOR -->
+    <section id="flavours" class="fl" aria-labelledby="flTitle">
+      <div class="fl-bg" aria-hidden="true"><div class="fl-bg-base"></div><div class="fl-bg-next"></div><div class="fl-dots"></div></div>
+      <div class="fl-foods" aria-hidden="true"></div>
+      <div class="container-xl position-relative">
+        <header class="fl-head text-center">
+          <span class="eyebrow">Pick your poison</span>
+          <h2 class="sec-title mt-3" id="flTitle">Meet the <span id="flCount">five</span> flavours</h2>
+          <p class="fl-soon"><i class="bi bi-stars"></i> Flavour no. 6, Peri Peri, is landing soon</p>
+        </header>
+        <div class="fl-ring" id="flRing">
+          <div class="fl-ghost" id="flGhost" aria-hidden="true"></div>
+          <div class="fl-stage">
+            <div class="fl-halo" aria-hidden="true"></div>
+            <div class="fl-packet-wrap"><img class="fl-packet" id="flPacket" src="{% static 'img/packets/masala.webp' %}" width="760" height="1025" alt="Masala Magic flavour pack"></div>
+            <span class="fl-tap" id="flTap" aria-hidden="true">Tap to open!</span>
+          </div>
+          <div class="fl-pills" id="flPills" role="group" aria-label="Choose a flavour"></div>
+        </div>
+        <div class="fl-info" id="flInfo" aria-live="polite">
+          <div class="fl-info-card">
+            <div class="fl-tags" id="flTags"></div>
+            <h3 id="flName"></h3>
+            <p id="flDesc"></p>
+            <div class="fl-buy">
+              <span class="fl-price" id="flPrice"></span>
+              <a class="btn-dt btn-dt-ink" id="flShop" href="{% url 'product-list' %}" data-wipe>Shop now</a>
+              <button class="btn-dt btn-dt-cream" id="flAdd" type="button"><i class="bi bi-bag-plus-fill"></i> Add to cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · SNACK PLAYGROUND -->
+    <section id="playground" class="pg" aria-labelledby="pgTitle">
+      <div class="pg-text">
+        <span class="eyebrow">The snack playground</span>
+        <h2 id="pgTitle">Too many flavours.<br><em>One big problem.</em><br>Which one?</h2>
+      </div>
+      <div class="pg-arena" id="pgArena"></div>
+      <p class="pg-hint"><i class="bi bi-hand-index-thumb-fill"></i> Grab. Throw. Click a packet to open it.</p>
+    </section>
+
+    <!-- 4 · MASCOT -->
+    <section id="mascot" class="ms" aria-label="Meet our mascot">
+      <div class="ms-pin">
+        <div class="ms-rays" aria-hidden="true"></div>
+        <div class="ms-head text-center">
+          <span class="eyebrow">Meet our mascot</span>
+          <h2 class="sec-title mt-3">Namaste, doston!</h2>
+        </div>
+        <div class="ms-stage">
+          <div class="ms-orbit" id="msOrbit" aria-hidden="true"></div>
+          <div class="ms-packs" id="msPacks" aria-hidden="true"></div>
+          <div class="ms-arrow" id="msArrow" aria-hidden="true"><i class="bi bi-arrow-right-circle-fill"></i></div>
+          <div class="ms-mascot" id="msMascot">
+            <div class="ms-mood" id="msMood" aria-hidden="true"><i class="bi bi-emoji-laughing-fill"></i></div>
+            <div class="ms-bubbles" aria-live="polite">
+              <p class="ms-q" data-step="0">Bhook lagi? Kuch Desi ho jaaye!</p>
+              <p class="ms-q" data-step="1">Protein bhi, crunch bhi!</p>
+              <p class="ms-q" data-step="2">Ek packet se kaam nahi chalega!</p>
+              <p class="ms-q" data-step="3">Flavour choose kar, boss!</p>
+            </div>
+            <div class="ms-enter"><img class="ms-img" src="{% static 'img/brand/mascot.webp' %}" width="345" height="463" alt="The Desitoz mascot, a laughing man in a colourful turban with a big moustache"></div>
+          </div>
+          <a class="btn-dt btn-dt-lg ms-cta" id="msCta" href="#flavours">Pick your flavour <i class="bi bi-arrow-down-circle-fill"></i></a>
+        </div>
+        <ol class="ms-dots" id="msDots" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+      </div>
+    </section>
+
+    <!-- 5 · WHY DESITOZ -->
+    <section id="why" class="why" aria-labelledby="whyTitle">
+      <div class="why-specks" aria-hidden="true"></div>
+      <div class="container-xl position-relative">
+        <header class="why-head">
+          <span class="eyebrow">Why Desitoz?</span>
+          <h2 class="visually-hidden" id="whyTitle">Why Desitoz</h2>
+        </header>
+      </div>
+      <div class="why-rows">
+        <div class="why-row" data-tint="yellow" data-n="2">
+          <h3 class="why-line"><span class="wl-outline" aria-hidden="true">Protein rich.</span><span class="wl-fill">Protein rich.</span></h3>
+          <div class="why-meta container-xl">
+            <div class="why-num"><b data-count="2">0</b><small>power grains</small></div>
+            <p>Makhana and millet are the base of every chip, so you get the crunch without the fried-snack guilt.</p>
+            <img class="why-ing" src="{% static 'img/ing/makhana-1.webp' %}" alt="" width="120" height="122" loading="lazy">
+            <i class="why-ico bi bi-lightning-charge-fill" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="why-row" data-tint="red">
+          <h3 class="why-line"><span class="wl-outline" aria-hidden="true">Crunchy goodness.</span><span class="wl-fill">Crunchy goodness.</span></h3>
+          <div class="why-meta container-xl">
+            <div class="why-num"><b data-count="0">0</b><small>palm oil</small></div>
+            <p>Roasted, not fried. Loud on flavour, quiet on the oil: no palm oil, printed right on the pack.</p>
+            <img class="why-ing" src="{% static 'img/ing/chip.webp' %}" alt="" width="120" height="115" loading="lazy">
+            <i class="why-ico bi bi-fire" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="why-row" data-tint="cream">
+          <h3 class="why-line"><span class="wl-outline" aria-hidden="true">Makhana + millet.</span><span class="wl-fill">Makhana + millet.</span></h3>
+          <div class="why-meta container-xl">
+            <div class="why-num"><b data-count="0">0</b><small>maida</small></div>
+            <p>Popular chips are fried and made with refined flour. Ours are neither: desi grains, no maida, all masala.</p>
+            <img class="why-ing" src="{% static 'img/ing/makhana-2.webp' %}" alt="" width="120" height="115" loading="lazy">
+            <i class="why-ico bi bi-flower2" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="why-row" data-tint="orange">
+          <h3 class="why-line"><span class="wl-outline" aria-hidden="true">Delicious flavours.</span><span class="wl-fill">Delicious flavours.</span></h3>
+          <div class="why-meta container-xl">
+            <div class="why-num"><b id="whyFlavourCount" data-count="5">0</b><small>flavours</small></div>
+            <p>Inspired by achaar, chaat and the masala dabba. Five are on the shelf and Peri Peri is on its way.</p>
+            <img class="why-ing" src="{% static 'img/ing/red-chilli.webp' %}" alt="" width="120" height="120" loading="lazy">
+            <i class="why-ico bi bi-emoji-heart-eyes-fill" aria-hidden="true"></i>
+          </div>
+        </div>
+        <div class="why-row" data-tint="yellow">
+          <h3 class="why-line"><span class="wl-outline" aria-hidden="true">Convenient snacking.</span><span class="wl-fill">Convenient snacking.</span></h3>
+          <div class="why-meta container-xl">
+            <div class="why-num"><b data-count="80">0</b><small>g pouch</small></div>
+            <p>One 80 g pillow pack for desk drawers, bags, road trips and midnight cravings.</p>
+            <img class="why-ing" src="{% static 'img/ing/lemon.webp' %}" alt="" width="120" height="120" loading="lazy">
+            <i class="why-ico bi bi-bag-heart-fill" aria-hidden="true"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5b · HAR FLAVOUR EK KHEL -->
+    <section id="games" class="gm" aria-labelledby="gmTitle">
+      <div class="gm-bg" aria-hidden="true"></div>
+      <div class="container-xl position-relative">
+        <header class="gm-head">
+          <span class="eyebrow">#HarFlavourEkKhel</span>
+          <h2 class="sec-title mt-3" id="gmTitle">Har flavour, <em>ek khel.</em></h2>
+          <p class="gm-sub">Every Desitoz pack carries a game from the gali, the rooftop and the maidaan. Loud, but still desi. Which one are you playing today?</p>
+        </header>
+        <div class="gm-board" id="gmBoard" role="list"></div>
+      </div>
+    </section>
+
+    <!-- 6 · SPOTLIGHT -->
+    <section id="spotlight" class="sp" aria-label="Product close-up">
+      <div class="sp-pin">
+        <div class="sp-bg" aria-hidden="true"></div>
+        <div class="sp-lines" aria-hidden="true"></div>
+        <div class="sp-chipgroup" id="spGroup" aria-hidden="true">
+          <div class="sp-ring" id="spRing"></div>
+          <div class="sp-chip">
+            <div class="sp-half sp-l"><img src="{% static 'img/ing/chip.webp' %}" alt="" width="900" height="859"></div>
+            <div class="sp-half sp-r"><img src="{% static 'img/ing/chip.webp' %}" alt="" width="900" height="859"></div>
+            <div class="sp-crumbs" id="spCrumbs"></div>
+          </div>
+        </div>
+        <div class="sp-crunch" id="spCrunch" aria-hidden="true">CRUNCH!</div>
+        <div class="sp-copy" id="spCopy">
+          <span class="eyebrow">Flavour close-up</span>
+          <h2>Crunch you can <em>hear</em> from the next room.</h2>
+          <p>Roasted makhana and millet, shaped into a golden, ridged chip with loud desi seasoning, minus the frying, the maida and the palm oil. Made for the love of crunch.</p>
+          <div class="d-flex flex-wrap gap-3 align-items-center">
+            <a class="btn-dt btn-dt-yellow btn-dt-lg" href="{% url 'product-list' %}?f=creamonion" data-wipe data-wipe-color="#8DC63F">Buy now</a>
+            <span class="sp-price">80 g pouch &middot; from <strong id="spPrice"></strong></span>
+          </div>
+        </div>
+        <div class="sp-packs" id="spPacks" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 7 · REACTIONS -->
+    <section id="reactions" class="rx" aria-labelledby="rxTitle">
+      <div class="container-xl position-relative">
+        <header class="text-center mb-4">
+          <span class="eyebrow">Customer reactions</span>
+          <h2 class="sec-title mt-3" id="rxTitle">Snackers are <span class="rx-hl">talking.</span></h2>
+          <p class="rx-note">Sample messages shown as placeholders &mdash; swap in your real reviews, DMs and UGC.</p>
+        </header>
+        <div class="rx-board" id="rxBoard"></div>
+      </div>
+      <div class="rx-mascot" id="rxMascot" aria-hidden="true">
+        <div class="rx-say" id="rxSay">Waah!</div>
+        <img src="{% static 'img/brand/mascot.webp' %}" width="120" height="161" alt="">
+      </div>
+    </section>
+
+    <!-- strips -->
+    <div class="strip-wrap strip-wrap-end" aria-hidden="true">
+      <div class="strip-stack">
+        <div class="strip strip-b" data-strip="Made for the love of crunch|#HarFlavourEkKhel|Roasted not fried"></div>
+        <div class="strip strip-a" data-strip="Shop all flavours|Har flavour, ek khel|Aaj hi try karo"></div>
+      </div>
+    </div>
+
+    <!-- 8 · FINAL CTA -->
+    <section id="cta" class="cta" aria-labelledby="ctaTitle">
+      <div class="cta-els" id="ctaEls" aria-hidden="true"></div>
+      <div class="container-xl position-relative text-center">
+        <img class="cta-logo" src="{% static 'img/brand/logo.webp' %}" width="1000" height="789" alt="Desitoz" loading="lazy">
+        <h2 class="cta-title" id="ctaTitle">Your next favourite snack is <em>waiting.</em></h2>
+        <a class="btn-dt btn-dt-yellow btn-dt-lg cta-btn" href="{% url 'product-list' %}" data-wipe>Shop all <i class="bi bi-arrow-right-circle-fill"></i></a>
+        <p class="cta-tag">#HarFlavourEkKhel &middot; Made for the love of crunch</p>
+        <div class="cta-fan" id="ctaFan" aria-hidden="true"></div>
+      </div>
+      <div class="cta-mascot" id="ctaMascot" aria-hidden="true">
+        <div class="cm-say">Chalo, phir milenge!</div>
+        <i class="cm-wave bi bi-wind"></i>
+        <img src="{% static 'img/brand/mascot.webp' %}" width="220" height="295" alt="" loading="lazy">
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+{% endblock %}
+{% block vendor %}
+  <script src="https://cdn.jsdelivr.net/npm/matter-js@0.19.0/build/matter.min.js"></script>
+{% endblock %}
+{% block pre_scripts %}
+  <script src="{% static 'js/config.js' %}"></script>
+{% endblock %}
+{% block page_scripts %}
+  <script src="{% static 'js/home.js' %}"></script>
+{% endblock %}
+{% block init_call %}window.HomeInit("{{ csrf_token }}", DT_BOOT.urls);{% endblock %}

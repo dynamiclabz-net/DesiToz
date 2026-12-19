@@ -1,0 +1,16 @@
+{% extends "frontend/admin/_base.html" %}
+{% load static %}
+{% block title %}Categories{% endblock %}
+{% block content %}
+<div class="ad-head">
+  <div><h1>Categories</h1><p>Everything is in "Chips" today. More ranges can be added later; the storefront does not show categories yet.</p></div>
+  <button class="btn btn-dt" type="button" id="addCat"><i class="bi bi-plus-lg me-1"></i> New category</button>
+</div>
+<section class="ad-card">
+  <div class="table-responsive"><table class="table table-hover">
+    <thead><tr><th>Category</th><th>Products</th><th>Sort</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin/admin_categories.js' %}"></script>{% endblock %}
+{% block init_call %}AdminCategoriesInit("{{ csrf_token }}", { list: "{% url 'category-api-list' %}", item: "{% url 'category-api-detail' '__ID__' %}" });{% endblock %}

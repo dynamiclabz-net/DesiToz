@@ -1,0 +1,29 @@
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:6px 0 4px;border:2px solid #4A0A07;border-radius:18px;background-color:#FFFFFF;">
+  <tr><td style="padding:6px 18px 4px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+      {% for item in items %}
+      <tr>
+        <td style="padding:12px 0;border-bottom:1px dashed #E8C98E;font-size:15px;line-height:20px;">
+          <strong>{{ item.name }}</strong><br>
+          <span style="font-size:13px;opacity:.75;">{{ item.net_weight|default:"80 g" }} &middot; {{ item.quantity }} &times; &#8377;{{ item.unit_price|floatformat:"-2" }}</span>
+        </td>
+        <td align="right" valign="top" style="padding:12px 0;border-bottom:1px dashed #E8C98E;font-size:15px;font-weight:700;white-space:nowrap;">&#8377;{{ item.line_total|floatformat:"-2" }}</td>
+      </tr>
+      {% endfor %}
+      <tr><td colspan="2" style="padding:10px 0 2px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="font-size:14px;line-height:22px;">
+          <tr><td>Subtotal</td><td align="right">&#8377;{{ order.subtotal|floatformat:"-2" }}</td></tr>
+          {% if order.coupon_discount %}<tr><td>Discount{% if order.coupon_code %} ({{ order.coupon_code }}){% endif %}</td><td align="right" style="color:#1a7f37;font-weight:700;">&minus;&#8377;{{ order.coupon_discount|floatformat:"-2" }}</td></tr>{% endif %}
+          {% if order.online_discount %}<tr><td>Online payment discount</td><td align="right" style="color:#1a7f37;font-weight:700;">&minus;&#8377;{{ order.online_discount|floatformat:"-2" }}</td></tr>{% endif %}
+          <tr><td>Delivery</td><td align="right">{% if order.shipping_fee %}&#8377;{{ order.shipping_fee|floatformat:"-2" }}{% else %}<strong style="color:#1a7f37;">FREE</strong>{% endif %}</td></tr>
+        </table>
+      </td></tr>
+      <tr><td colspan="2" style="padding:8px 0 14px;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+          <td style="background-color:#FFC72C;border:2px solid #4A0A07;border-radius:12px;padding:10px 14px;font-family:'Arial Black',Impact,sans-serif;font-size:16px;text-transform:uppercase;">Total</td>
+          <td align="right" style="background-color:#FFC72C;border:2px solid #4A0A07;border-left:0;border-radius:0 12px 12px 0;padding:10px 14px;font-family:'Arial Black',Impact,sans-serif;font-size:18px;">&#8377;{{ order.total|floatformat:"-2" }}</td>
+        </tr></table>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>

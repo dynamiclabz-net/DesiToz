@@ -1,0 +1,122 @@
+{% extends "frontend/admin/_base.html" %}
+{% load static %}
+{% block title %}Email marketing{% endblock %}
+{% block content %}
+<div class="ad-head">
+  <div><h1>Email marketing</h1><p>Pick who gets it, design the email, send a test, then send.</p></div>
+</div>
+
+<ul class="nav nav-tabs mb-3" role="tablist">
+  <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabCompose" type="button" role="tab">Compose</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabHistory" type="button" role="tab" id="histTab">Past campaigns</button></li>
+  <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabLog" type="button" role="tab" id="logTab">Delivery log</button></li>
+</ul>
+
+<div class="tab-content">
+  <div class="tab-pane fade show active" id="tabCompose" role="tabpanel">
+    <div class="row g-3">
+      <div class="col-xl-5">
+        <section class="ad-card mb-3">
+          <div class="hd"><span>1. Who gets it</span><span class="chip" id="audCount">...</span></div>
+          <div class="bd">
+            <div class="d-flex flex-wrap gap-2 mb-3" id="presets">
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-p="all">Everyone</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-p="zero">Never ordered</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-p="first">First order only</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-p="repeat">Repeat (2+)</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-p="loyal">Loyal (more than 5)</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-p="lapsed">Not ordered in 60 days</button>
+            </div>
+            <div class="row g-2">
+              <div class="col-6"><label class="form-label" for="oMin">Orders: at least</label><input class="form-control" id="oMin" type="number" min="0" placeholder="any"></div>
+              <div class="col-6"><label class="form-label" for="oMax">Orders: at most</label><input class="form-control" id="oMax" type="number" min="0" placeholder="any"></div>
+              <div class="col-12"><label class="form-label" for="states">States <small class="text-secondary fw-normal">(hold Ctrl / Cmd to pick several)</small></label><select class="form-select" id="states" multiple size="5"></select></div>
+              <div class="col-6"><label class="form-label" for="ordFrom">Ordered between</label><input class="form-control" id="ordFrom" type="date"></div>
+              <div class="col-6"><label class="form-label" for="ordTo">and</label><input class="form-control" id="ordTo" type="date"></div>
+              <div class="col-6"><label class="form-label" for="inactive">Last order older than (days)</label><input class="form-control" id="inactive" type="number" min="1" placeholder="any"></div>
+              <div class="col-6"><label class="form-label" for="coupon">Used a coupon</label><select class="form-select" id="coupon"><option value="">Any</option><option value="yes">Yes</option><option value="no">Never</option></select></div>
+              <div class="col-12"><label class="form-label" for="prodMode">Flavour</label>
+                <div class="input-group"><select class="form-select" id="prodMode" style="max-width:150px"><option value="bought">Bought</option><option value="not_bought">Never bought</option></select><select class="form-select" id="products" multiple size="3"></select></div></div>
+              <div class="col-6"><label class="form-label" for="spMin">Spent at least (&#8377;)</label><input class="form-control" id="spMin" type="number" min="0"></div>
+              <div class="col-6"><label class="form-label" for="spMax">Spent at most (&#8377;)</label><input class="form-control" id="spMax" type="number" min="0"></div>
+              <div class="col-6"><label class="form-label" for="joinFrom">Joined from</label><input class="form-control" id="joinFrom" type="date"></div>
+              <div class="col-6"><label class="form-label" for="joinTo">Joined until</label><input class="form-control" id="joinTo" type="date"></div>
+            </div>
+            <button class="btn btn-sm btn-outline-secondary mt-3" type="button" id="resetFilters">Clear filters</button>
+            <p class="small text-secondary mt-3 mb-0">People without an email, inactive accounts and anyone who unsubscribed are always left out.</p>
+          </div>
+        </section>
+        <section class="ad-card"><div class="hd">Audience preview</div>
+          <div class="table-responsive"><table class="table table-sm"><thead><tr><th>Customer</th><th>Orders</th><th class="text-end">Spent</th></tr></thead><tbody id="audRows"></tbody></table></div></section>
+      </div>
+
+      <div class="col-xl-7">
+        <section class="ad-card">
+          <div class="hd">2. The email</div>
+          <div class="bd">
+            <div class="row g-2 mb-3">
+              <div class="col-md-6"><label class="form-label" for="cName">Campaign name (internal)</label><input class="form-control" id="cName" maxlength="160" placeholder="e.g. Diwali crunch offer"></div>
+              <div class="col-md-6"><label class="form-label" for="cSubject">Subject line</label><input class="form-control" id="cSubject" maxlength="200" placeholder="Hi {% templatetag openvariable %}first_name{% templatetag closevariable %}, new crunch just dropped"></div>
+              <div class="col-12"><label class="form-label" for="cPreview">Preview text <small class="text-secondary fw-normal">(shown next to the subject in the inbox)</small></label><input class="form-control" id="cPreview" maxlength="200"></div>
+            </div>
+            <div class="editor-tb" role="toolbar" aria-label="Formatting">
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-cmd="bold" title="Bold"><i class="bi bi-type-bold"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-cmd="italic" title="Italic"><i class="bi bi-type-italic"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-cmd="underline" title="Underline"><i class="bi bi-type-underline"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-block="h2" title="Heading">H</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-block="p" title="Paragraph">&para;</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-cmd="insertUnorderedList" title="Bullets"><i class="bi bi-list-ul"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-cmd="insertOrderedList" title="Numbers"><i class="bi bi-list-ol"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-cmd="justifyLeft" title="Align left"><i class="bi bi-text-left"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-cmd="justifyCenter" title="Centre"><i class="bi bi-text-center"></i></button>
+              <span class="vr mx-1"></span>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-color="#E5302A" title="Red text"><i class="bi bi-circle-fill" style="color:#E5302A"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-color="#4A0A07" title="Dark text"><i class="bi bi-circle-fill" style="color:#4A0A07"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-color="#1A7F37" title="Green text"><i class="bi bi-circle-fill" style="color:#1A7F37"></i></button>
+              <span class="vr mx-1"></span>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="tbLink" title="Link"><i class="bi bi-link-45deg"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="tbButton" title="Button">Button</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="tbImage" title="Image from a link"><i class="bi bi-image"></i></button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-cmd="insertHorizontalRule" title="Divider">&mdash;</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-cmd="removeFormat" title="Clear formatting"><i class="bi bi-eraser"></i></button>
+              <span class="vr mx-1"></span>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-merge="{% templatetag openvariable %}first_name{% templatetag closevariable %}">{% templatetag openvariable %}first_name{% templatetag closevariable %}</button>
+              <button type="button" class="btn btn-sm btn-outline-secondary" data-merge="{% templatetag openvariable %}name{% templatetag closevariable %}">{% templatetag openvariable %}name{% templatetag closevariable %}</button>
+            </div>
+            <div class="editor-area" id="editor" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Email body"></div>
+            <div class="d-flex flex-wrap gap-2 mt-3 align-items-center">
+              <button class="btn btn-outline-secondary" type="button" id="btnPreview"><i class="bi bi-eye me-1"></i> Preview</button>
+              <div class="input-group" style="max-width:340px"><input class="form-control" id="testTo" type="email" placeholder="Send a test to..." aria-label="Test email address"><button class="btn btn-outline-secondary" type="button" id="btnTest">Send test</button></div>
+              <span class="flex-grow-1"></span>
+              <button class="btn btn-outline-secondary" type="button" id="btnDraft">Save draft</button>
+              <button class="btn btn-dt" type="button" id="btnSend"><i class="bi bi-send me-1"></i> Send to <span id="sendCount">0</span></button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane fade" id="tabHistory" role="tabpanel">
+    <section class="ad-card"><div class="table-responsive"><table class="table table-hover">
+      <thead><tr><th>Campaign</th><th>Status</th><th>Audience</th><th>Sent</th><th>Failed</th><th>Created</th><th class="text-end">Actions</th></tr></thead><tbody id="histRows"></tbody></table></div></section>
+  </div>
+
+  <div class="tab-pane fade" id="tabLog" role="tabpanel">
+    <section class="ad-card mb-3"><div class="bd"><div class="row g-2">
+      <div class="col-md-5"><label class="form-label" for="lq">Search</label><input class="form-control" id="lq" placeholder="Email or subject"></div>
+      <div class="col-md-3"><label class="form-label" for="le">Type</label><select class="form-select" id="le"><option value="">All</option><option value="welcome">Welcome</option><option value="order_placed">Order placed</option><option value="order_confirmed">Order confirmed</option><option value="order_out_for_delivery">Out for delivery</option><option value="order_delivered">Delivered</option><option value="campaign">Campaign</option><option value="campaign_test">Campaign test</option><option value="test">Test command</option></select></div>
+      <div class="col-md-3"><label class="form-label" for="ls">Status</label><select class="form-select" id="ls"><option value="">All</option><option value="sent">Sent</option><option value="failed">Failed</option><option value="skipped">Skipped</option><option value="queued">Queued</option></select></div>
+    </div></div></section>
+    <section class="ad-card"><div class="table-responsive"><table class="table table-hover"><thead><tr><th>When</th><th>Type</th><th>To</th><th>Subject</th><th>Status</th></tr></thead><tbody id="logRows"></tbody></table></div><div class="bd border-top" id="logPager"></div></section>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin/admin_marketing.js' %}"></script>{% endblock %}
+{% block init_call %}AdminMarketingInit("{{ csrf_token }}", {
+  segment: "{% url 'admin-segment-api-list' %}",
+  campaigns: "{% url 'admin-campaign-api-list' %}",
+  campaign: "{% url 'admin-campaign-api-detail' '__ID__' %}",
+  emailLog: "{% url 'admin-email-log-api-list' %}",
+  me: "{{ admin_user.email|default:''|escapejs }}"
+});{% endblock %}

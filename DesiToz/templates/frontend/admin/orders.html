@@ -1,0 +1,45 @@
+{% extends "frontend/admin/_base.html" %}
+{% load static %}
+{% block title %}Orders{% endblock %}
+{% block content %}
+<div class="ad-head">
+  <div><h1>Orders</h1><p id="autoNote">Approve new orders, then choose how each one ships.</p></div>
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-outline-secondary" type="button" id="bulkApprove" disabled><i class="bi bi-check2-square me-1"></i> Approve selected</button>
+    <button class="btn btn-dt" type="button" id="approveAll"><i class="bi bi-check2-all me-1"></i> Approve all waiting</button>
+  </div>
+</div>
+
+<ul class="nav nav-tabs mb-3 flex-nowrap overflow-auto" id="statusTabs" role="tablist"></ul>
+
+<section class="ad-card mb-3">
+  <div class="bd">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-4"><label class="form-label" for="fq">Search</label><input class="form-control" id="fq" placeholder="Order no, name, phone, email, PIN"></div>
+      <div class="col-6 col-md-2"><label class="form-label" for="fpm">Payment</label><select class="form-select" id="fpm"><option value="">Any</option><option value="online">Online</option><option value="cod">Cash on delivery</option></select></div>
+      <div class="col-6 col-md-2"><label class="form-label" for="fps">Payment status</label><select class="form-select" id="fps"><option value="">Any</option><option value="paid">Paid</option><option value="pending">Pending</option><option value="processing">Processing</option><option value="failed">Failed</option><option value="refund_pending">Refund pending</option></select></div>
+      <div class="col-6 col-md-2"><label class="form-label" for="fst">State</label><select class="form-select" id="fst"><option value="">All states</option></select></div>
+      <div class="col-6 col-md-2"><label class="form-label" for="fsort">Sort</label><select class="form-select" id="fsort"><option value="">Newest</option><option value="oldest">Oldest</option><option value="-total">Highest total</option><option value="total">Lowest total</option></select></div>
+      <div class="col-6 col-md-3"><label class="form-label" for="fdf">From</label><input class="form-control" type="date" id="fdf"></div>
+      <div class="col-6 col-md-3"><label class="form-label" for="fdt">To</label><input class="form-control" type="date" id="fdt"></div>
+      <div class="col-md-2"><button class="btn btn-outline-secondary w-100" type="button" id="reset">Reset</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="ad-card">
+  <div class="table-responsive">
+    <table class="table table-hover">
+      <thead><tr><th style="width:36px"><input class="form-check-input" type="checkbox" id="checkAll" aria-label="Select all"></th><th>Order</th><th>Customer</th><th>Ship to</th><th>Payment</th><th>Status</th><th class="text-end">Total</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="bd border-top" id="pager"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin/admin_orders.js' %}"></script>{% endblock %}
+{% block init_call %}AdminOrdersInit("{{ csrf_token }}", {
+  list: "{% url 'admin-order-api-list' %}",
+  detail: "{% url 'admin-order-detail-detail' '__ID__' %}",
+  settings: "{% url 'admin-settings-list' %}"
+});{% endblock %}

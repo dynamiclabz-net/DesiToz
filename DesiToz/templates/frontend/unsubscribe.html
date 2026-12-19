@@ -1,0 +1,42 @@
+{% extends "frontend/_base.html" %}
+{% load static %}
+{% block title %}Unsubscribe | Desitoz{% endblock %}
+{% block head_extra %}
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="{% static 'img/brand/mascot.webp' %}" type="image/webp">
+{% endblock %}
+{% block css %}
+  <link href="{% static 'css/shop.css' %}" rel="stylesheet">
+{% endblock %}
+{% block page_id %}unsubscribe{% endblock %}
+{% block content %}
+  <main id="main" class="page-pad">
+    <div class="container-xl d-flex justify-content-center">
+      <section class="panel text-center" style="max-width:520px;width:100%">
+        <img class="otp-mas" src="{% static 'img/brand/mascot.webp' %}" alt="" width="90" height="121">
+        <h1 class="h3 text-uppercase mt-2" style="font-family:var(--display)" id="unTitle">Stop our emails?</h1>
+        <p id="unMsg">You will no longer get offers and news from Desitoz. Order updates (confirmation, delivery) still reach you.</p>
+        <button type="button" class="btn-dt" id="unBtn">Yes, unsubscribe me</button>
+        <p class="mt-3 mb-0"><a class="co-link" href="{% url 'home-list' %}">No, take me back</a></p>
+      </section>
+    </div>
+  </main>
+  <div id="siteFooter"></div>
+{% endblock %}
+{% block page_scripts %}
+  <script>
+    window.UnsubscribeInit = function (csrf) {
+      var token = "{{ token|escapejs }}";
+      document.getElementById('unBtn').addEventListener('click', function () {
+        var b = this; b.disabled = true;
+        callApi('POST', "{% url 'unsubscribe-api-list' %}", { token: token }, csrf).then(function (r) {
+          var ok = r[0] && r[1] && r[1].success;
+          document.getElementById('unTitle').textContent = ok ? 'You are unsubscribed' : 'That link did not work';
+          document.getElementById('unMsg').textContent = ok ? 'We will miss you. You can switch emails back on any time from your account page.' : ((r[1] && r[1].error) || 'Please try again.');
+          if (ok) b.hidden = true; else b.disabled = false;
+        });
+      });
+    };
+  </script>
+{% endblock %}
+{% block init_call %}window.UnsubscribeInit("{{ csrf_token }}");{% endblock %}

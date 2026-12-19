@@ -1,0 +1,45 @@
+{% extends "frontend/_base.html" %}
+{% load static %}
+{% block title %}Processing payment | Desitoz{% endblock %}
+{% block head_extra %}
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="{% static 'img/brand/mascot.webp' %}" type="image/webp">
+{% endblock %}
+{% block css %}
+  <link href="{% static 'css/shop.css' %}" rel="stylesheet">
+{% endblock %}
+{% block page_id %}payment-callback{% endblock %}
+{% block content %}
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="page-pad">
+    <div class="container-xl d-flex justify-content-center">
+      <section class="panel text-center" style="max-width:520px;width:100%" aria-live="polite">
+        <div id="pcBusy">
+          <div class="pay-ring mx-auto" aria-hidden="true"></div>
+          <h1 class="h3 text-uppercase mt-3" style="font-family:var(--display)">Processing payment</h1>
+          <p class="mb-2">Please do not close or refresh this page.</p>
+          <p class="otp-hint" id="pcHint" role="status">Opening secure payment window&hellip;</p>
+        </div>
+        <div id="pcOk" hidden>
+          <img class="otp-mas otp-mas-big" src="{% static 'img/brand/mascot.webp' %}" alt="" width="150" height="201">
+          <h1 class="h3 text-uppercase" style="font-family:var(--display)">Payment received!</h1>
+          <p>Shukriya! Taking you to your order&hellip;</p>
+          <a class="btn-dt" id="pcTrack" href="{% url 'account-list' %}#orders">Track my order</a>
+        </div>
+        <div id="pcFail" hidden>
+          <h1 class="h3 text-uppercase" style="font-family:var(--display)">Payment did not go through</h1>
+          <p id="pcFailMsg">The payment was cancelled or declined.</p>
+          <div class="d-flex flex-wrap gap-3 justify-content-center">
+            <button type="button" class="btn-dt" id="pcRetry">Try again</button>
+            <a class="btn-dt btn-dt-yellow" href="{% url 'account-list' %}#orders">My orders</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="siteFooter"></div>
+{% endblock %}
+{% block page_scripts %}
+  <script src="{% static 'js/payment-callback.js' %}"></script>
+{% endblock %}
+{% block init_call %}window.PaymentCallbackInit("{{ csrf_token }}", DT_BOOT.urls);{% endblock %}

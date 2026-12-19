@@ -1,0 +1,141 @@
+{% extends "frontend/_base.html" %}
+{% load static %}
+{% block title %}Checkout | Desitoz{% endblock %}
+{% block head_extra %}
+  <meta name="description" content="Secure checkout for your Desitoz makhana & millet chips.">
+  <link rel="icon" href="{% static 'img/brand/mascot.webp' %}" type="image/webp">
+{% endblock %}
+{% block css %}
+  <link href="{% static 'css/shop.css' %}" rel="stylesheet">
+{% endblock %}
+{% block page_id %}checkout{% endblock %}
+{% block content %}
+
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main" class="page-pad">
+    <div class="container-xl">
+      <ol class="steps" id="coSteps" aria-label="Checkout progress">
+        <li class="is-done"><b><i class="bi bi-check-lg"></i></b> Cart</li><li class="is-on"><b>2</b> Verify</li><li><b>3</b> Details</li><li><b>4</b> Payment</li><li><b>5</b> Done</li>
+      </ol>
+      <h1 class="page-title">Almost crunch time</h1>
+      <p class="page-sub">Verify your WhatsApp, tell us where to deliver, then pick how to pay.</p>
+
+      <form id="coForm" class="row g-4 g-xl-5" novalidate>
+        <div class="col-lg-7">
+          <section class="panel" id="pVerify" aria-labelledby="h1c">
+            <div class="panel-h"><b>1</b><h2 id="h1c">WhatsApp number</h2></div>
+            <div id="verifyIdle">
+              <p class="co-lead">We send a one-time code on WhatsApp so we can share order updates with you.</p>
+              <div class="row g-3 dt-field align-items-start">
+                <div class="col-md-8">
+                  <label class="form-label" for="phone">WhatsApp number</label>
+                  <div class="input-group"><span class="input-group-text">+91</span><input class="form-control" id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="98765 43210" aria-describedby="phoneErr" required></div>
+                  <div class="co-err" id="phoneErr" role="alert" hidden>Enter a 10-digit Indian mobile number.</div>
+                </div>
+                <div class="col-md-4 co-send"><button type="button" class="btn-dt btn-dt-block" id="sendOtp" style="--b: #1a7f37 !important"><i class="bi bi-whatsapp" aria-hidden="true"></i> Send OTP</button></div>
+              </div>
+            </div>
+            <div id="verifyDone" class="verified" hidden>
+              <span class="verified-ico"><i class="bi bi-patch-check-fill" aria-hidden="true"></i></span>
+              <span><b>WhatsApp verified</b><small id="vNum"></small></span>
+              <button type="button" class="co-link" id="changeNum">Change</button>
+            </div>
+          </section>
+
+          <section class="panel is-locked" id="pDetails" aria-labelledby="h2c" inert>
+            <div class="panel-h"><b>2</b><h2 id="h2c">Delivery details</h2></div>
+            <div class="row g-3 dt-field">
+              <div class="col-12" id="savedAddrWrap" hidden><label class="form-label" for="savedAddr">Use a saved address</label><select class="form-select" id="savedAddr"></select><div class="form-text">Change the fields below to update this address, or pick &ldquo;Enter a new address&rdquo; to add another.</div></div>
+              <div class="col-md-6"><label class="form-label" for="name">Full name</label><input class="form-control" id="name" name="name" autocomplete="name" required><div class="invalid-feedback">Please tell us your name.</div></div>
+              <div class="col-md-6"><label class="form-label" for="email">Email</label><input class="form-control" id="email" name="email" type="email" autocomplete="email" required placeholder="you@email.com"><div class="invalid-feedback">Please enter a valid email.</div></div>
+              <div class="col-12"><label class="form-label" for="addr1">Address</label><input class="form-control" id="addr1" name="addr1" autocomplete="address-line1" required placeholder="House no., street, area"><div class="invalid-feedback">Where should we deliver?</div></div>
+              <div class="col-12"><label class="form-label" for="addr2">Landmark <span class="fw-normal opacity-75">(optional)</span></label><input class="form-control" id="addr2" name="addr2" autocomplete="address-line2"></div>
+              <div class="col-md-4"><label class="form-label" for="pin">PIN code</label><input class="form-control" id="pin" name="pin" inputmode="numeric" autocomplete="postal-code" required pattern="[1-9][0-9]{5}" maxlength="6"><div class="invalid-feedback">Enter a 6-digit PIN code.</div></div>
+              <div class="col-md-4"><label class="form-label" for="city">City</label><input class="form-control" id="city" name="city" autocomplete="address-level2" required><div class="invalid-feedback">Required.</div></div>
+              <div class="col-md-4"><label class="form-label" for="state">State</label><select class="form-select" id="state" name="state" autocomplete="address-level1" required><option value="">Select</option></select><div class="invalid-feedback">Pick a state.</div></div>
+              <div class="col-12"><button type="button" class="btn-dt btn-dt-yellow" id="contBtn">Continue to payment <i class="bi bi-arrow-right" aria-hidden="true"></i></button></div>
+            </div>
+          </section>
+
+          <section class="panel is-locked" id="pPay" aria-labelledby="h3c" inert>
+            <div class="panel-h"><b>3</b><h2 id="h3c">Payment</h2></div>
+            <div role="radiogroup" aria-labelledby="h3c">
+              <label class="pay-opt"><input type="radio" name="pay" value="online" checked><span class="pi"><i class="bi bi-lightning-charge-fill" aria-hidden="true"></i></span><span>Pay online now<small>UPI, cards, netbanking &amp; wallets</small></span><span class="pay-badge">Save <span class="on-pct">5</span>%</span><span class="dot"></span></label>
+              <div class="pay-panel dt-field" data-panel="online">
+                <div class="pay-save"><i class="bi bi-piggy-bank-fill" aria-hidden="true"></i><span>Pay now and save <b class="save-amt"></b>. That is <span class="on-pct">5</span>% off your order.</span></div>
+                <p class="pay-how mb-0">You will be taken to a secure payment window to finish paying with UPI, card, netbanking or wallet.</p>
+              </div>
+              <label class="pay-opt"><input type="radio" name="pay" value="cod"><span class="pi"><i class="bi bi-cash-coin" aria-hidden="true"></i></span><span>Cash on delivery<small>Pay when the crunch arrives</small></span><span class="dot"></span></label>
+              <div class="pay-panel" data-panel="cod" hidden>
+                <p class="pay-cod">You will pay <b id="codAmt"></b> in cash on delivery. Pay online instead and save <b class="save-amt"></b>.</p>
+                <button type="button" class="co-link" id="switchOnline">Switch to online and save <span class="on-pct">5</span>%</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-lg-5">
+          <aside class="panel sum" aria-labelledby="sumT">
+            <h2 class="h5 text-uppercase" id="sumT" style="font-family:var(--display)">Your order</h2>
+            <div id="coLines"></div>
+            <div class="promo"><label class="visually-hidden" for="promoIn">Promo code</label><input id="promoIn" type="text" placeholder="Promo code" autocomplete="off" maxlength="14"><button class="btn-dt btn-dt-sm btn-dt-yellow" id="promoBtn" type="button">Apply</button></div>
+            <p class="promo-msg" id="promoMsg" role="status"></p>
+            <div class="sum-row"><span>Subtotal</span><span id="sSub"></span></div>
+            <div class="sum-row" id="sDiscRow"><span>Discount <small id="sCode"></small></span><span id="sDisc"></span></div>
+            <div class="sum-row" id="sOnRow"><span>Online payment <small>(<span class="on-pct">5</span>% off)</small></span><span id="sOn" class="free"></span></div>
+            <div class="sum-row"><span>Delivery</span><span id="sShip"></span></div>
+            <div class="sum-row total"><span>Total</span><span id="sTotal"></span></div>
+            <button class="btn-dt btn-dt-lg btn-dt-block mt-3" type="submit" id="placeBtn" disabled><span id="placeTxt">Place order</span></button>
+            <p class="co-note" id="placeNote"><i class="bi bi-lock-fill" aria-hidden="true"></i> Verify your WhatsApp number to begin.</p>
+            <p class="co-note"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i> Your details are used only to deliver your order and share updates.</p>
+          </aside>
+        </div>
+      </form>
+
+      <div id="coEmpty" class="empty d-none">
+        <img src="{% static 'img/brand/mascot.webp' %}" alt="" width="140" height="188">
+        <h2>Nothing to check out</h2>
+        <p class="mb-4">Your stash is empty. Add a packet or two first.</p>
+        <a class="btn-dt btn-dt-lg" href="{% url 'product-list' %}" data-wipe>Pick a flavour</a>
+      </div>
+    </div>
+  </main>
+
+  <div class="otp" id="payModal" role="dialog" aria-modal="true" aria-labelledby="payTitle" hidden>
+    <div class="otp-card" tabindex="-1">
+      <div id="payBusy">
+        <div class="pay-ring" aria-hidden="true"></div>
+        <h2 id="payTitle">Processing payment</h2>
+        <p class="otp-sub mb-2">Please do not close or refresh this page.</p>
+        <p class="pay-amt" id="payAmt"></p>
+        <p class="otp-hint" id="payHint" role="status" aria-live="polite">Opening secure payment window&hellip;</p>
+      </div>
+      <div id="payFail" class="otp-ok" hidden>
+        <h2>Payment did not go through</h2>
+        <p class="otp-sub" id="payFailMsg">The payment was cancelled or declined.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3"><button type="button" class="btn-dt btn-dt-sm" id="payRetry">Try again</button><button type="button" class="co-link" id="payClose">Pay later from my account</button></div>
+      </div>
+      <div id="payOk" class="otp-ok" hidden>
+        <img class="otp-mas otp-mas-big" id="payMas" src="{% static 'img/brand/mascot.webp' %}" alt="" width="150" height="201">
+        <h2>Payment received!</h2>
+        <p class="otp-sub mb-0">Shukriya! Placing your order now.</p>
+      </div>
+    </div>
+  </div>
+  <div class="done" id="coDone" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+    <div class="done-in"><div class="done-card">
+      <img class="done-mas" id="doneMas" src="{% static 'img/brand/mascot.webp' %}" alt="" width="130" height="174">
+      <h1 id="doneTitle">Order placed!</h1>
+      <p class="mb-2 fw-bold">Shukriya! Your crunch is on its way.</p>
+      <span class="done-id" id="doneId"></span>
+      <div class="done-list" id="doneList"></div>
+      <div class="d-flex flex-wrap gap-3 justify-content-center"><a class="btn-dt" id="doneTrack" href="{% url 'account-list' %}#orders" data-wipe>Track order</a><a class="btn-dt btn-dt-yellow" href="{% url 'product-list' %}" data-wipe>Snack some more</a></div>
+    </div></div>
+  </div>
+  <div id="siteFooter"></div>
+{% endblock %}
+{% block page_scripts %}
+  <script src="{% static 'js/otp.js' %}"></script>
+  <script src="{% static 'js/checkout.js' %}"></script>
+{% endblock %}
+{% block init_call %}window.CheckoutInit("{{ csrf_token }}", DT_BOOT.urls);{% endblock %}

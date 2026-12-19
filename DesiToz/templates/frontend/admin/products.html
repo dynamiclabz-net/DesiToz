@@ -1,0 +1,26 @@
+{% extends "frontend/admin/_base.html" %}
+{% load static %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<div class="ad-head">
+  <div><h1>Products</h1><p>Every flavour on the storefront. Add one and the whole site picks it up.</p></div>
+  <a class="btn btn-dt" href="{% url 'admin-product-form-list' %}"><i class="bi bi-plus-lg me-1"></i> New product</a>
+</div>
+<section class="ad-card mb-3"><div class="bd"><div class="row g-2">
+  <div class="col-md-6"><label class="form-label" for="fq">Search</label><input class="form-control" id="fq" placeholder="Name, URL name or SKU"></div>
+  <div class="col-md-3"><label class="form-label" for="fa">Visibility</label><select class="form-select" id="fa"><option value="">All</option><option value="1">Live</option><option value="0">Hidden</option></select></div>
+</div></div></section>
+<section class="ad-card">
+  <div class="table-responsive"><table class="table table-hover">
+    <thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Status</th><th class="text-end">Actions</th></tr></thead>
+    <tbody id="rows"></tbody></table></div>
+  <div class="bd border-top" id="pager"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/admin/admin_products.js' %}"></script>{% endblock %}
+{% block init_call %}AdminProductsInit("{{ csrf_token }}", {
+  list: "{% url 'product-api-list' %}",
+  item: "{% url 'product-api-detail' '__ID__' %}",
+  form: "{% url 'admin-product-form-detail' '__ID__' %}",
+  storefront: "{% url 'product-list' %}"
+});{% endblock %}

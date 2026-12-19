@@ -1,0 +1,37 @@
+{% load static %}
+<aside class="ad-side" id="adSide" aria-label="Admin navigation">
+  <div class="ad-brand">
+    <a href="{% url 'admin-dashboard-list' %}"><img src="{% static 'img/email/wordmark.png' %}" alt="Desitoz"></a>
+    <small>Admin</small>
+  </div>
+  <nav class="ad-nav">
+    <a href="{% url 'admin-dashboard-list' %}" class="{% if active == 'admin-dashboard' %}is-active{% endif %}"><i class="bi bi-speedometer2"></i> Dashboard</a>
+
+    <div class="grp">Sales</div>
+    <a href="{% url 'admin-orders-list' %}" class="{% if active == 'admin-orders' or active == 'admin-order-detail' %}is-active{% endif %}"><i class="bi bi-box-seam"></i> Orders <span class="badge-count d-none" id="navPending"></span></a>
+    <a href="{% url 'admin-abandoned-carts-list' %}" class="{% if active == 'admin-abandoned-carts' %}is-active{% endif %}"><i class="bi bi-cart-x"></i> Abandoned carts</a>
+    <a href="{% url 'admin-coupons-list' %}" class="{% if active == 'admin-coupons' %}is-active{% endif %}"><i class="bi bi-ticket-perforated"></i> Coupons</a>
+
+    <div class="grp">Catalogue</div>
+    <a href="{% url 'admin-products-list' %}" class="{% if active == 'admin-products' or active == 'admin-product-form' %}is-active{% endif %}"><i class="bi bi-bag-heart"></i> Products</a>
+    <a href="{% url 'admin-categories-list' %}" class="{% if active == 'admin-categories' %}is-active{% endif %}"><i class="bi bi-tags"></i> Categories</a>
+    <a href="{% url 'admin-ingredients-list' %}" class="{% if active == 'admin-ingredients' %}is-active{% endif %}"><i class="bi bi-flower2"></i> Ingredient art</a>
+
+    <div class="grp">Grow</div>
+    <a href="{% url 'admin-email-marketing-list' %}" class="{% if active == 'admin-email-marketing' %}is-active{% endif %}"><i class="bi bi-envelope-paper-heart"></i> Email marketing</a>
+
+    <div class="grp">Manage</div>
+    <a href="{% url 'admin-users-list' %}" class="{% if active == 'admin-users' %}is-active{% endif %}"><i class="bi bi-people"></i> Users &amp; admins</a>
+    <a href="{% url 'admin-activity-list' %}" class="{% if active == 'admin-activity' %}is-active{% endif %}"><i class="bi bi-clipboard-data"></i> Activity log</a>
+    <a href="{% url 'admin-settings-list' %}" class="{% if active == 'admin-settings' %}is-active{% endif %}"><i class="bi bi-sliders"></i> Store settings</a>
+    <a href="{% url 'home-list' %}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> View storefront</a>
+  </nav>
+  <div class="ad-user">
+    <b>{{ admin_user.full_name|default:admin_user.contact_number }}</b>
+    <span class="opacity-75">+91 {{ admin_user.contact_number }}</span>
+    <div class="d-flex gap-2 mt-2">
+      <button class="theme-btn" type="button" id="adTheme"><i class="bi bi-moon-stars"></i> Theme</button>
+      <button class="theme-btn" type="button" id="adLogout"><i class="bi bi-box-arrow-right"></i> Sign out</button>
+    </div>
+  </div>
+</aside>

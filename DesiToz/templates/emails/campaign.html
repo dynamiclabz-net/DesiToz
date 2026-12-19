@@ -1,0 +1,8 @@
+{% extends "emails/base.html" %}
+{% block preheader %}{{ preview_text }}{% endblock %}
+{% block kicker %}{{ brand }}{% endblock %}
+{% block title %}{{ heading|default:subject }}{% endblock %}
+{% block content %}{{ body_html|safe }}{% endblock %}
+{% block footer_extra %}
+{% if unsubscribe_url %}<br><span style="opacity:.7;">You are getting this because you shop with us. <a href="{{ unsubscribe_url }}" style="color:#4A0A07;">Unsubscribe</a></span>{% endif %}
+{% endblock %}
