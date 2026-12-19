@@ -83,7 +83,7 @@
   window.DT_DATA = {
     brand: {
       name: 'Desitoz',
-      company: 'Univora',
+      company: 'Univora Foods Pvt. Ltd.',
       netWt: '80 g',
       email: 'hello@desitoz.com',
       freeShipAt: 289,

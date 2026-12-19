@@ -113,7 +113,7 @@
     var shop = D.flavours.map(function (f) { return '<li><a href="product.html?f=' + f.slug + '" data-wipe data-wipe-color="' + f.theme.bg + '">' + f.name + '</a></li>'; }).join('');
     return '<footer class="dt-footer" id="contact"><div class="container-xl"><div class="row g-5">' +
       '<div class="col-lg-4"><img class="f-logo mb-3" src="img/brand/logo.webp" width="90" height="70" alt="Desitoz"><p class="mb-2">' + D.brand.about.replace('&', '&amp;') + '</p><p class="mb-3 fw-bold" style="color:var(--yellow)">' + D.brand.hashtag + '</p>' +
-      '<p class="small opacity-75 mb-3">A product of ' + D.brand.company + '</p>' +
+      '<p class="small opacity-75 mb-3">A product of <span class="mb-3 fw-bold" style="color:var(--yellow)">' + D.brand.company + '</span></p>' +
       '<div class="dt-socials"><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a><a href="https://wa.me/" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a></div></div>' +
       '<div class="col-6 col-lg-2"><h3>Shop</h3><ul>' + shop + '<li><a href="cart.html" data-wipe>Your cart</a></li></ul></div>' +
       '<div class="col-6 col-lg-2"><h3>Help</h3><ul><li><a href="#">Shipping &amp; delivery</a></li><li><a href="#">Returns &amp; refunds</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Terms of service</a></li><li><a href="#">FAQs</a></li></ul></div>' +
