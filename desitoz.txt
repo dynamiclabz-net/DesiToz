@@ -1,0 +1,38 @@
+We have to create an ecommerce project with django it would have every ecommerce featurres see the flow - 
+
+user arrives on website 
+
+Logged out scenerio (basically there is no session of the user)
+- they create cart (create it with session id  or csrf  token for reference)
+- on checkout ask for whatsapp number verify otp and create account (after login the cart should move to user_id)
+- once verified either reload or save the new csrf token and 
+- than ask for personal detials  like full name email adress compulsory (if not new user thna show that details)
+- than show the adress detials add  (if user is old than they might have addresses so show all their saved  addresses let them edit it there  only and also add new adress there only)
+- payment method pay now (dynamic discount in settings) or cash on delviery for now create complete flow of payment like success call back and show processing payment screen and than verify it later we will integrate payment gateway but for now dvleop complete flow
+- Redirect to order detail and its tracking with Account page with past orders - addresses - personal details
+
+Logged In Scenerio
+- already have cart either empty or full  
+- checkout will not need to verify otp again and show all details and adresses let the medit / add in checkout page only no need of friciton
+- account details and all
+
+See if user not logged in than in account page alse ask for otp and login there also 
+
+Next need proper Email notificiton with desging based logo and just like our fornt vivid colours email UI on first login  (welcom) / order placement / order confirmaiotn / order out for delviery / order delviered / 
+use resend email service for the same also create a simple command to test emails sending all the emails add th email in the code only using resend 
+Also need proper invoice generation with good design and logo and info of brand and the Ui should be like ourr website good colors and all 
+
+Than need Admin dashobard perfectly
+
+- Admin account works with number based only like an account might  have admin access but they could also buy form the frontend proeprly and for admin let the use password no need for otp there 
+- all orders - order detail with for now status update option (than we can use this same functions in  shipping integraitons) next see need a amin permission to either directly approve all the orders and than manually select the shipping options for example if we integrate shiprocket - delhivery and one will be cusotom where they might book manually and add details
+- all abodon carts  details 
+- all categories (technically only one category chips but we will built it for future upgrades select it by default while creating / editing products - also no need to showase the categroy in frontend user side as only 5 chips packet are ther as of now) 
+- all products page and product detail page to edit and all that 
+- all coupons  again proper coupons filtering and in detil settings of coupon
+- also need a page for email marketing with all the filters it should have like see technically we have 5 packets in different  flavors so need filteriing as per the customer order - first order - more than 5 order- state wise - order date wise - 0 order wise and all that with proepr formatting options good UI
+- users page to create new admins
+- proper logging of everry activity of users 
+
+
+Have attached Elegance ecommerce proejct for proper reference see it has everything required so you can use that codes instead of generating new for functionalities and if needed than only generate new code 

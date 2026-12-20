@@ -367,7 +367,7 @@
       addEl.setAttribute('data-slug', f.slug);
       if (!first && !reduce) gsap.fromTo(card, { y: 24, opacity: .2, rotation: 1.5 }, { y: 0, opacity: 1, rotation: -.6, duration: .7, ease: 'back.out(1.6)' });
       buildFoods(f, first);
-      if (mobile() && !first) pills[i].scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      if (mobile() && !first) pillsBox.scrollTo({ left: pills[i].offsetLeft - (pillsBox.clientWidth - pills[i].offsetWidth) / 2, behavior: 'smooth' }); // scroll only the pill row, never the page
       if (ev && nudgeOn) { nudgeOn = false; pills.forEach(function (p) { p.classList.remove('nudge'); }); }
       if (!silent && DT.assistant) DT.assistant.say(f.hint, 2800);
     }

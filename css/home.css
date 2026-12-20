@@ -49,7 +49,7 @@
 .scroll-cue i { font-size: 1.1rem; animation: bob 1.4s ease-in-out infinite; }
 
 /* ---------- 2 · FLAVOURS ---------- */
-.fl { position: relative; padding: 7.5rem 0 5rem; overflow: hidden; color: var(--fl-on, #3a0805); min-height: 100vh; top: -40px}
+.fl { position: relative; padding: 7.5rem 0 5rem; overflow: hidden; overflow: clip; color: var(--fl-on, #3a0805); min-height: 100vh; top: -40px}
 .fl-bg, .fl-bg-base, .fl-bg-next, .fl-dots { position: absolute; inset: 0; }
 .fl-bg-next { opacity: 0; }
 .fl-dots { background-image: radial-gradient(rgba(255, 255, 255, .3) 2px, transparent 2.5px); background-size: 32px 32px; opacity: .65; }
@@ -151,7 +151,7 @@
 }
 
 /* ---------- 5 · WHY ---------- */
-.why { position: relative; background: #3a0805; color: var(--cream); padding: 7rem 0 5rem; overflow: hidden; top: -40px}
+.why { position: relative; background: #3a0805; color: var(--cream); padding: 7rem 0 5rem; overflow: hidden; overflow: clip; top: -40px}
 .why-specks { position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 199, 44, .22) 2px, transparent 2.5px); background-size: 40px 40px; }
 .why-head { position: relative; margin-bottom: 2rem; }
 .why-rows { position: relative; }
@@ -160,7 +160,7 @@
 .why-row[data-tint='cream'] { --tint: var(--cream); }
 .why-row[data-tint='orange'] { --tint: var(--orange); }
 .why-line { position: relative; display: inline-block; white-space: nowrap; margin: 0; padding: 0 3vw; font-size: clamp(3.4rem, 13vw, 14rem); text-transform: uppercase; line-height: 1; will-change: transform; }
-.wl-outline { color: transparent; -webkit-text-stroke: 3px rgba(255, 246, 227, .72); }
+.wl-outline { color: transparent; -webkit-text-stroke: 3px rgba(115, 85, 23, 74); }
 .wl-fill { position: absolute; left: 3vw; top: 0; color: var(--tint); clip-path: inset(0 100% 0 0); text-shadow: 0 10px 0 rgba(0, 0, 0, .25); }
 .why-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2.4rem; padding-top: 1rem; position: relative; }
 .why-num { display: flex; align-items: baseline; gap: .7rem; }
@@ -287,7 +287,7 @@
 .fl-soon { display: inline-flex; align-items: center; gap: .5rem; margin: 1rem 0 0; padding: .35rem 1rem; border: 3px dashed currentColor; border-radius: 99px; font-family: var(--display); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--fl-on, var(--ink)); opacity: .9; }
 
 /* ---------- Har flavour, ek khel ---------- */
-.gm { position: relative; padding: clamp(4.5rem, 9vw, 8rem) 0; background: var(--cream); overflow: hidden; top: -40px;}
+.gm { position: relative; padding: clamp(4.5rem, 9vw, 8rem) 0; background: var(--cream); overflow: hidden; overflow: clip; top: -40px;}
 .gm-bg { position: absolute; inset: 0; background: radial-gradient(circle at 12% 12%, rgba(255, 199, 44, .35), transparent 38%), radial-gradient(circle at 92% 88%, rgba(229, 48, 42, .16), transparent 36%); }
 .gm-bg::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(74, 10, 7, .13) 1.6px, transparent 1.6px); background-size: 26px 26px; }
 .gm-head { text-align: center; max-width: 780px; margin: 0 auto clamp(2rem, 4vw, 3.4rem); }
@@ -363,7 +363,7 @@
 
 /* why: headlines must always be readable */
 @media (max-width: 767px) {
-  .why-line { display: block; white-space: normal; font-size: clamp(2.8rem, 15.5vw, 5rem); line-height: 1.02; }
+  .why-line { display: block; white-space: normal; font-size: clamp(2rem, 10.2vw, 5rem); line-height: 1.04; overflow-wrap: anywhere; }
   .wl-fill { right: 3vw; }
 }
 
