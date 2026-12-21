@@ -49,7 +49,7 @@
 .scroll-cue i { font-size: 1.1rem; animation: bob 1.4s ease-in-out infinite; }
 
 /* ---------- 2 · FLAVOURS ---------- */
-.fl { position: relative; padding: 7.5rem 0 5rem; overflow: hidden; overflow: clip; color: var(--fl-on, #3a0805); min-height: 100vh; top: -40px}
+.fl { position: relative; padding: 7.5rem 0 5rem; overflow: hidden; overflow: clip; color: var(--fl-on, #3a0805); min-height: 100vh; top: -45px}
 .fl-bg, .fl-bg-base, .fl-bg-next, .fl-dots { position: absolute; inset: 0; }
 .fl-bg-next { opacity: 0; }
 .fl-dots { background-image: radial-gradient(rgba(255, 255, 255, .3) 2px, transparent 2.5px); background-size: 32px 32px; opacity: .65; }
@@ -101,7 +101,7 @@
 }
 
 /* ---------- 3 · PLAYGROUND ---------- */
-.pg { position: relative; height: max(100svh, 700px); background: var(--cream); background-image: radial-gradient(rgba(74, 10, 7, .13) 2px, transparent 2.5px); background-size: 30px 30px; overflow: hidden; border-block: 4px solid var(--ink); top: -40px}
+.pg { position: relative; height: max(100svh, 700px); background: var(--cream); background-image: radial-gradient(rgba(74, 10, 7, .13) 2px, transparent 2.5px); background-size: 30px 30px; overflow: hidden; border-block: 4px solid var(--ink); top: -45px}
 .pg-text { position: absolute; inset: 0; z-index: 1; display: grid; place-content: center; justify-items: center; text-align: center; padding: 3rem 1rem 2rem; pointer-events: none; gap: 1rem; }
 .pg-text h2 { font-size: clamp(2.1rem, 6.6vw, 6.4rem); text-transform: uppercase; max-width: 16ch; text-wrap: balance; }
 .pg-text h2 em { font-style: normal; color: var(--red); }
@@ -151,7 +151,7 @@
 }
 
 /* ---------- 5 · WHY ---------- */
-.why { position: relative; background: #3a0805; color: var(--cream); padding: 7rem 0 5rem; overflow: hidden; overflow: clip; top: -40px}
+.why { position: relative; background: #3a0805; color: var(--cream); padding: 7rem 0 5rem; overflow: hidden; overflow: clip; top: -45px}
 .why-specks { position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 199, 44, .22) 2px, transparent 2.5px); background-size: 40px 40px; }
 .why-head { position: relative; margin-bottom: 2rem; }
 .why-rows { position: relative; }
@@ -437,3 +437,38 @@
 
 /* newMode off (default): the hero stays in the page but is hidden; newMode on shows it */
 html.nm-off #hero { display: none; }
+
+/* ---------- phones: lay the pinned scenes out inside the VISIBLE screen ----------
+   Pinned sections are 100lvh tall so no blank strip appears when the browser toolbar hides. That makes them taller than
+   what you see while the toolbar is showing, so anything anchored to the bottom or the middle used to end up cut off
+   and crowded low. --bar is that difference; bottom-anchored things are lifted by it and sized from svh. */
+:root { --bar: 0px; }
+@media (max-width: 991.98px) { :root { --bar: max(0px, calc(100lvh - 100svh)); } }
+
+@media (max-width: 767.98px) {
+  /* ---- knobs you can tweak (phones only) ----
+     --fan-lift   hero: how far the five packs are lifted from the bottom (bigger = higher)
+     --pk         "Namaste, doston!": width of each pack (3 on the top row, 2 on the bottom row)
+     --ms-floor   "Namaste, doston!": gap between the bottom pack row and the screen bottom */
+  :root { --fan-lift: 9svh; }
+
+  /* hero (newMode): a smaller fan so all five packs show side by side */
+  .hero-logo { top: calc(50% - var(--bar) / 2); }
+  .hero-pile { inset: 0 0 var(--bar) 0; }
+  .hero-fan { bottom: calc(var(--bar) + var(--fan-lift)); --fh: clamp(180px, min(36svh, 56vw), 320px); }
+  .fan-p { bottom: 1svh; }
+  .hero-mascot { bottom: calc(-5vh + var(--bar)); }
+  .hero-copy { top: 43svh; }
+  .hs-1 { top: 54svh; }
+  .hs-2 { top: 50svh; }
+
+  /* "Namaste, doston!": 3 packs on the top row, 2 on the bottom row, button above them, mascot fills the space above */
+  .ms-pin { --pk: clamp(74px, min(27vw, 12.5svh), 116px); --ms-floor: calc(var(--bar) + 18px); }
+  .ms-head { top: 96px; }
+  .ms-head .sec-title { font-size: clamp(1.5rem, 6.4vw, 2.2rem); white-space: nowrap; }
+  .ms-pack { width: var(--pk); margin-left: calc(var(--pk) / -2); bottom: calc(var(--ms-floor) + var(--row, 0) * var(--pk) * 1.18); }
+  .ms-cta { bottom: calc(var(--ms-floor) + var(--pk) * 2.56 + 8px); }
+  .ms-mascot { --mw: clamp(120px, min(62vw, calc((100svh - 340px - var(--pk) * 2.56) / 1.34)), 260px); bottom: calc(var(--ms-floor) + var(--pk) * 2.56 + 70px); }
+  .ms-bubbles { left: 28%; bottom: 76%; width: min(220px, 56vw); }
+  .ms-q { font-size: clamp(.95rem, 4.2vw, 1.2rem); padding: .7rem 1rem; }
+}

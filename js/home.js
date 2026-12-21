@@ -506,8 +506,12 @@
     var oi = ['makhana-1', 'chip', 'red-chilli', 'makhana-2', 'mint', 'coriander-leaf', 'cheese-cubes', 'chip'];
     oi.forEach(function (n, i) { var o = mk('div', 'ms-orb'); o.style.setProperty('--a', (i * 360 / oi.length) + 'deg'); o.appendChild(img(n)); orbit.appendChild(o); });
     var order = [1, 0, 2, 3, 4], stepOf = [1, 2, 2, 3, 3], xs = [72, 58, 84, 64, 92], rots = [8, -9, 6, -4, 10], packs = [];
+    // phones: 3 packs on the top row (rows 1) and 2 on the bottom row (row 0), in flavour order
+    var rowX = [27, 50, 73, 38.5, 61.5], rowTier = [1, 1, 1, 0, 0], rowRot = [-6, 0, 6, -4, 4];
+    if (mobile()) rots = order.map(function (fi) { return rowRot[fi % rowRot.length]; });
     order.forEach(function (fi, k) {
-      var f = F[fi % N], p = mk('div', 'ms-pack'); p.style.setProperty('--x', xs[k] + '%');
+      var f = F[fi % N], p = mk('div', 'ms-pack'); p.style.setProperty('--x', (mobile() ? rowX[fi % rowX.length] : xs[k]) + '%');
+      if (mobile()) { p.style.setProperty('--row', rowTier[fi % rowTier.length]); p.style.zIndex = rowTier[fi % rowTier.length] ? 9 : 10; }
       var im = new Image(); im.src = f.packet; im.alt = ''; p.appendChild(im); packsBox.appendChild(p);
       gsap.set(p, { yPercent: 130, rotation: rots[k] }); packs.push({ el: p, step: stepOf[k], rot: rots[k] });
     });
@@ -517,7 +521,7 @@
     gsap.set(arrow, { xPercent: -50 });
     gsap.set(enter, { opacity: 0 });
 
-    var shift = function (k) { var d = mobile() ? [0, -.17, -.2, -.14] : [0, -.24, -.27, -.2]; return window.innerWidth * d[k]; };
+    var shift = function (k) { var d = mobile() ? [0, -.06, -.08, 0] : [0, -.24, -.27, -.2]; return window.innerWidth * d[k]; };
     var setMood = function (k) { moodI.className = 'bi ' + MOODS[k]; gsap.fromTo(mood, { scale: 0, rotation: -60 }, { scale: 1, rotation: 0, duration: .5, ease: 'back.out(3)', overwrite: 'auto' }); dots.forEach(function (d, i) { d.classList.toggle('on', i === k); }); };
     setMood(0);
 
@@ -546,7 +550,7 @@
       (function (k) {
         tl.to(qs[k - 1], { opacity: 0, scale: .6, y: -10, duration: .22, ease: 'power2.in' }, k - .28);
         tl.fromTo(qs[k], { opacity: 0, scale: .4, rotation: -8 }, { opacity: 1, scale: 1, rotation: -1.5, duration: .35, ease: 'back.out(2.4)', immediateRender: false }, k - .06);
-        tl.to(m, { x: function () { return shift(k); }, rotation: [0, -5, 6, -3][k], scale: [1, 1, 1.07, .98][k], duration: .55 }, k - .45);
+        tl.to(m, { x: function () { return shift(k); }, rotation: [0, -5, 6, -3][k], scale: (mobile() ? [1, 1, 1, 1] : [1, 1, 1.07, .98])[k], duration: .55 }, k - .45);
         tl.to(m, { y: -46, duration: .18, yoyo: true, repeat: 1, ease: 'power2.out' }, k - .2);
         packs.forEach(function (p) { if (p.step === k) tl.to(p.el, { yPercent: 0, duration: .6, ease: 'back.out(1.6)' }, k - .2 + Math.random() * .18); });
       })(k);
@@ -799,7 +803,6 @@
   /* ---------- boot ---------- */
   strips();
   if (!hasGsap) { return; }
-  // if (CONF.newMode) {hero(); document.querySelectorAll('.ms').forEach(el => el.style.top = '-40px'); } // the hero is hidden (and not started) unless newMode is on, see js/config.js
   if (CONF.newMode) hero(); // the hero is hidden (and not started) unless newMode is on, see js/config.js
   flavours(); playground(); mascotSection(); why(); games(); spotlight(); reactions(); cta();
   window.addEventListener('load', function () { setTimeout(function () { ScrollTrigger.refresh(); }, 400); });
