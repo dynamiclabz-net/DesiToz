@@ -138,7 +138,7 @@
     var ink = [74, 10, 7], yellow = [255, 199, 44], red = [229, 48, 42];
     doc.setFillColor.apply(doc, yellow); doc.rect(0, 0, W, 38, 'F');
     doc.setTextColor.apply(doc, ink); doc.setFont('helvetica', 'bold'); doc.setFontSize(26); doc.text('DESITOZ', M, 21);
-    doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.text('Makhana & millet chips. Roasted, not fried.', M, 28);
+    doc.setFontSize(10); doc.setFont('helvetica', 'normal'); doc.text('Makhana & multigrain crunchies. Roasted, not fried.', M, 28);
     doc.setFont('helvetica', 'bold'); doc.setFontSize(18); doc.text('INVOICE', W - M, 21, { align: 'right' });
     doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.text('No. INV-' + o.id, W - M, 28, { align: 'right' });
     y = 52;

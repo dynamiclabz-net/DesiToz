@@ -19,7 +19,7 @@
   var mk = function (tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html) e.innerHTML = html; return e; };
   var img = function (name, cls) { var i = new Image(); i.src = ING(name); i.alt = ''; i.decoding = 'async'; if (cls) i.className = cls; return i; };
   var floatCls = function () { return pick(['fl-a', 'fl-b', 'fl-c']); };
-  var CONF = Object.assign({ heroScroll: 380, heroSpeed: 1, mascotScroll: 330, spotlightScroll: 190, spotlightSmooth: .5, pileTotal: 106, pileTotalMobile: 36, pileSize: 1, pileDropSpeed: 1, pileChips: 30, pileMakhana: 38, pileMillet: 12, pileOther: 26 }, window.DT_CONFIG || {});
+  var CONF = Object.assign({ heroScroll: 380, heroSpeed: 1, mascotScroll: 330, spotlightScroll: 190, spotlightSmooth: .5, pileTotal: 106, pileTotalMobile: 36, pileSize: 1, pileDropSpeed: 1, pileCrunchies: 30, pileMakhana: 38, pileMultigrain: 12, pileOther: 26 }, window.DT_CONFIG || {});
   var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
 
   /* shared: fan of packets (hero + CTA) */
@@ -65,10 +65,10 @@
     // flying ingredients: [img, left%, top%, width vw, rot, from, front]
     var CFG = [
       ['makhana-1', 8, 20, 8.4, -18, 'tl', 1], ['red-chilli', 19, 7, 7.2, 24, 't', 0], ['chip', 31, 17, 7, -12, 't', 0],
-      ['coriander-leaf', 3, 40, 8.2, 12, 'l', 1], ['lemon', 13, 60, 8.4, -8, 'l', 0], ['garlic', 26, 71, 6.4, 18, 'bl', 0],
+      ['coriander-leaf', 3, 40, 8.2, 12, 'l', 1], ['mint', 13, 60, 8.4, -8, 'l', 0], ['garlic', 26, 71, 6.4, 18, 'bl', 0],
       ['makhana-2', 2, 78, 7.6, -22, 'bl', 1], ['cheese-wedge', 40, 4, 7.4, -16, 't', 0], ['green-chilli', 47, 15, 7, 35, 't', 0],
       ['chilli-flakes', 58, 5, 7, 8, 't', 0], ['makhana-1', 68, 15, 7.8, 22, 'tr', 1], ['tomato-half', 78, 5, 7.4, -14, 'tr', 0],
-      ['coriander-leaf', 90, 22, 7.8, -24, 'r', 1], ['lemon', 84, 44, 7, 18, 'r', 0], ['chip', 93, 60, 6.4, 30, 'r', 0],
+      ['coriander-leaf', 90, 22, 7.8, -24, 'r', 1], ['pomegranate', 84, 44, 7, 18, 'r', 0], ['chip', 93, 60, 6.4, 30, 'r', 0],
       ['makhana-2', 88, 76, 8, -10, 'br', 1], ['onion-rings', 75, 70, 7, 14, 'br', 0], ['red-chilli', 64, 79, 7.2, -40, 'b', 0],
       ['star-anise', 14, 33, 5.4, 20, 'l', 0], ['dried-chilli', 80, 28, 7.4, -30, 'r', 0], ['cheese-cubes', 24, 52, 5.8, 12, 'l', 0],
       ['basil', 71, 53, 6, 26, 'r', 0], ['garlic', 52, 3, 6, -10, 't', 0], ['sev', 36, 85, 6.4, 6, 'b', 0]
@@ -91,16 +91,16 @@
       specks.appendChild(s); sp.push(s);
     }
 
-    // mixed pile: lots of chips + makhana, then millet and every ingredient
+    // mixed pile: lots of crunchies + makhana, then multigrain and every ingredient
     var pm = [], M = lite();
-    var ING_POOL = ['red-chilli', 'lemon', 'garlic', 'coriander-leaf', 'cheese-cubes', 'tomato-half', 'onion-rings', 'green-chilli', 'sev', 'chilli-flakes', 'star-anise', 'mint', 'pomegranate', 'mustard', 'basil', 'dried-chilli', 'cardamom', 'peppercorn'];
+    var ING_POOL = ['red-chilli', 'garlic', 'coriander-leaf', 'cheese-cubes', 'tomato-half', 'onion-rings', 'green-chilli', 'sev', 'chilli-flakes', 'star-anise', 'mint', 'pomegranate', 'mustard', 'basil', 'dried-chilli', 'cardamom', 'peppercorn'];
     var plan = [];
     var addKind = function (n, names, lo, hi) { for (var q = 0; q < n; q++) plan.push({ name: Array.isArray(names) ? names[q % names.length] : names, lo: lo, hi: hi }); };
-    var mixSum = (CONF.pileChips + CONF.pileMakhana + CONF.pileMillet + CONF.pileOther) || 1, total = M ? CONF.pileTotalMobile : CONF.pileTotal;
+    var mixSum = (CONF.pileCrunchies + CONF.pileMakhana + CONF.pileMultigrain + CONF.pileOther) || 1, total = M ? CONF.pileTotalMobile : CONF.pileTotal;
     var share = function (w) { return Math.round(total * w / mixSum); };
-    addKind(share(CONF.pileChips), 'chip', 6.5, 10.5);
+    addKind(share(CONF.pileCrunchies), 'chip', 6.5, 10.5);
     addKind(share(CONF.pileMakhana), ['makhana-1', 'makhana-2'], 5, 9.5);
-    addKind(share(CONF.pileMillet), ['millet-1', 'millet-4', 'millet-5', 'millet-2', 'millet-6'], 5.5, 9);
+    addKind(share(CONF.pileMultigrain), ['multigrain-1', 'multigrain-4', 'multigrain-5', 'multigrain-2', 'multigrain-6'], 5.5, 9);
     addKind(share(CONF.pileOther), ING_POOL, 4.6, 7.6);
     shuffle(plan).forEach(function (p) {
       var m = img(p.name, 'pile-m'), z2 = rand(p.lo, p.hi) * CONF.pileSize;
@@ -240,7 +240,7 @@
     function grad(f) { return 'radial-gradient(circle at 50% 46%, color-mix(in srgb, ' + f.theme.bg + ' 72%, #fff) 0, ' + f.theme.bg + ' 42%, ' + f.theme.bg2 + ' 100%)'; }
 
 
-    /* ---------- tap the pack: it tears open and the chips fly out ---------- */
+    /* ---------- tap the pack: it tears open and the crunchies fly out ---------- */
     var stage = $('.fl-stage'), tap = $('#flTap'), lid = mk('img', 'fl-lid'), mouth = mk('span', 'fl-mouth'), burst = mk('div', 'fl-burst');
     lid.alt = ''; lid.setAttribute('aria-hidden', 'true');
     mouth.innerHTML = '<img src="' + ING('chip') + '" alt="" style="left:6%;--r:-18deg"><img src="' + ING('chip') + '" alt="" style="left:36%;--r:6deg;height:150%"><img src="' + ING('chip') + '" alt="" style="left:64%;--r:24deg">';
@@ -336,7 +336,7 @@
       if (i === cur) return;
       var f = F[i], first = cur < 0; cur = i;
       if (openTl) resetPack();
-      lid.src = f.packet; wrap.setAttribute('aria-label', 'Open the ' + f.name + ' pack and see the chips');
+      lid.src = f.packet; wrap.setAttribute('aria-label', 'Open the ' + f.name + ' pack and see the crunchies');
       pills.forEach(function (p, k) { var on = k === i; p.classList.toggle('is-active', on); p.setAttribute('aria-pressed', on); });
       sec.style.setProperty('--fl-on', f.theme.on);
       var g = grad(f);
@@ -419,12 +419,12 @@
       Body.setVelocity(body, { x: rand(-2.6, 2.6), y: rand(-2.6, 2.6) }); Body.setAngularVelocity(body, rand(-.015, .015));
       Composite.add(world, body); items.push({ el: a, body: body, w: pw, h: ph, kind: 'pack' });
     });
-    var mix = ['chip', 'chip', 'makhana-1', 'chip', 'millet-1', 'makhana-2', 'chip', 'red-chilli', 'chip', 'millet-4', 'makhana-1', 'chip', 'lemon', 'coriander-leaf', 'chip', 'makhana-2', 'garlic', 'chip', 'cheese-cubes', 'millet-5', 'chip', 'tomato-half', 'makhana-1', 'chip', 'sev', 'onion-rings', 'chip', 'green-chilli', 'makhana-2', 'chip', 'pomegranate', 'mint', 'chip', 'star-anise', 'millet-2', 'chip', 'mustard', 'chilli-flakes', 'chip', 'makhana-1'];
+    var mix = ['chip', 'chip', 'makhana-1', 'chip', 'multigrain-1', 'makhana-2', 'chip', 'red-chilli', 'chip', 'multigrain-4', 'makhana-1', 'chip', 'coriander-leaf', 'chip', 'makhana-2', 'garlic', 'chip', 'cheese-cubes', 'multigrain-5', 'chip', 'tomato-half', 'makhana-1', 'chip', 'sev', 'onion-rings', 'chip', 'green-chilli', 'makhana-2', 'chip', 'pomegranate', 'mint', 'chip', 'star-anise', 'multigrain-2', 'chip', 'mustard', 'chilli-flakes', 'chip', 'makhana-1'];
     var mc = lite() ? 14 : 40;
     for (var k = 0; k < mc; k++) {
       var nm = mix[k % mix.length], isChip = nm === 'chip';
       var d = document.createElement('div'); d.className = 'pg-item pg-mk'; d.setAttribute('aria-hidden', 'true');
-      var sz = isChip ? rand(62, 100) : /^makhana/.test(nm) ? rand(46, 80) : /^millet/.test(nm) ? rand(52, 78) : rand(44, 72); if (mobile()) sz *= .78; d.style.width = sz + 'px';
+      var sz = isChip ? rand(62, 100) : /^makhana/.test(nm) ? rand(46, 80) : /^multigrain/.test(nm) ? rand(52, 78) : rand(44, 72); if (mobile()) sz *= .78; d.style.width = sz + 'px';
       var im2 = img(nm); d.appendChild(im2); arena.appendChild(d);
       var side = k % 4, bx = side < 2 ? rand(.05, .95) * W : (side === 2 ? .06 * W : .94 * W), by = side < 2 ? (side ? .92 * H : .08 * H) : rand(.1, .9) * H;
       var b2 = Bodies.circle(bx, by, sz * .4, { restitution: .96, friction: .01, frictionAir: .008, density: .0007 });
@@ -503,7 +503,7 @@
   function mascotSection() {
     var sec = $('#mascot'), pin = $('.ms-pin'), m = $('#msMascot'), enter = $('.ms-enter'), qs = $$('.ms-q'), mood = $('#msMood'), moodI = $('i', mood), packsBox = $('#msPacks'), arrow = $('#msArrow'), cta = $('#msCta'), dots = $$('#msDots li');
     var orbit = $('#msOrbit'); m.insertBefore(orbit, m.firstChild);
-    var oi = ['makhana-1', 'chip', 'red-chilli', 'makhana-2', 'lemon', 'coriander-leaf', 'cheese-cubes', 'chip'];
+    var oi = ['makhana-1', 'chip', 'red-chilli', 'makhana-2', 'mint', 'coriander-leaf', 'cheese-cubes', 'chip'];
     oi.forEach(function (n, i) { var o = mk('div', 'ms-orb'); o.style.setProperty('--a', (i * 360 / oi.length) + 'deg'); o.appendChild(img(n)); orbit.appendChild(o); });
     var order = [1, 0, 2, 3, 4], stepOf = [1, 2, 2, 3, 3], xs = [72, 58, 84, 64, 92], rots = [8, -9, 6, -4, 10], packs = [];
     order.forEach(function (fi, k) {
@@ -730,7 +730,7 @@
       { x: 27, y: 470, w: 300, r: 3, h: ig('karan.bites', 'K', '#12A39A', col(4), 'Masala Magic = teekha + crunchy. Full marks.', '1,208') },
       { x: 52, y: 290, w: 300, r: -2, h: wa('Neha M.', ['Office mein sabne chheen liya', 'Ab main packet chhupa ke rakhti hoon'], '3:05 pm', 'N', '#E5302A') },
       { x: 76, y: 430, w: 290, r: -3, h: ig('dev.and.dosti', 'D', '#FFC72C', col(3), 'Kids ka favourite. Tiffin mein daala, khaali aaya!', '987') },
-      { x: 4, y: 700, w: 200, r: 4, h: reel(col(2), '@pooja.chaat', 'Dahi papdi chaat, but in a chip!') },
+      { x: 4, y: 700, w: 200, r: 4, h: reel(col(2), '@pooja.chaat', 'Dahi papdi chaat, but in a bite!') },
       { x: 52, y: 620, w: 300, r: 2, h: wa('Ishita B.', ['Chaat flavour ne dil jeet liya', 'Aur packet bhejo please'], '11:20 am', 'I', '#8DC63F') }
     ];
     cards.forEach(function (c, i) {
@@ -778,7 +778,7 @@
     fanBox.style.setProperty('--fh', mobile() ? 'clamp(150px, 25vh, 240px)' : 'clamp(220px, 38vh, 420px)');
     layout(); window.addEventListener('resize', layout);
 
-    var names = ['makhana-1', 'red-chilli', 'chip', 'coriander-leaf', 'lemon', 'makhana-2', 'cheese-cubes', 'garlic', 'tomato-half', 'chilli-flakes', 'star-anise', 'pomegranate'];
+    var names = ['makhana-1', 'red-chilli', 'chip', 'coriander-leaf', 'mint', 'makhana-2', 'cheese-cubes', 'garlic', 'tomato-half', 'chilli-flakes', 'star-anise', 'pomegranate'];
     names.forEach(function (n, i) {
       var w = mk('div', 'hel'), inn = mk('div', 'hel-in'), im = img(n, floatCls());
       im.style.animationDuration = rand(5, 8) + 's'; im.style.animationDelay = (-rand(0, 6)) + 's';
@@ -799,7 +799,9 @@
   /* ---------- boot ---------- */
   strips();
   if (!hasGsap) { return; }
-  hero(); flavours(); playground(); mascotSection(); why(); games(); spotlight(); reactions(); cta();
+  // if (CONF.newMode) {hero(); document.querySelectorAll('.ms').forEach(el => el.style.top = '-40px'); } // the hero is hidden (and not started) unless newMode is on, see js/config.js
+  if (CONF.newMode) hero(); // the hero is hidden (and not started) unless newMode is on, see js/config.js
+  flavours(); playground(); mascotSection(); why(); games(); spotlight(); reactions(); cta();
   window.addEventListener('load', function () { setTimeout(function () { ScrollTrigger.refresh(); }, 400); });
   DT.ready.then(function () { setTimeout(function () { ScrollTrigger.refresh(); }, 100); });
 })();

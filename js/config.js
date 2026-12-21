@@ -1,7 +1,13 @@
 /* Desitoz — tuning knobs for the home page. Change a number, save, refresh.
 
+   ---- PAGE ORDER: newMode ----
+   newMode: false   (default) The big hero (logo + flying ingredients) is HIDDEN and the page opens with the
+                    "Namaste, doston!" mascot section, followed by the flavours.
+   newMode: true    The hero stays as it was, and "Namaste, doston!" is the second section.
+   Try it without editing:  index.html?new_mode=true   (or ?new_mode=false)
+
    You can also try any value live without editing: add it to the URL, e.g.
-   index.html?heroSpeed=2&trailSize=0.5&pileTotal=160&pileChips=50
+   index.html?heroSpeed=2&trailSize=0.5&pileTotal=160&pileCrunchies=50
 
    ---- SCROLL LENGTH (percent of the screen height each pinned section needs) ----
    Every length has three versions so each device can be tuned on its own:
@@ -23,14 +29,14 @@
                     Lower it if the logo ever looks too big or soft. 780 = current.
    To test the logo while scrolling, open  index.html?logotest=1  (shows a live readout panel).
 
-   ---- CURSOR TRAIL (the falling chips / makhana / millet behind the mouse) ----
+   ---- CURSOR TRAIL (the falling crunchies / makhana / multigrain behind the mouse) ----
    trailSize        size multiplier. 1 = big, 0.5 = half size, 0.3 = tiny
    trailSpacing     pixels the mouse must move before the next piece drops (higher = fewer pieces)
    trailPieces      how many pieces can be on screen at once
-   trailChips / trailMakhana / trailMillet / trailOther
+   trailCrunchies / trailMakhana / trailMultigrain / trailOther
                     ratio between the kinds of piece. Only the proportions matter:
-                    chips 4 : makhana 3 : millet 1 : other 3 is the same as 8 : 6 : 2 : 6.
-                    Set one to 0 to remove that kind. "other" = chilli, lemon, garlic, spices...
+                    crunchies 4 : makhana 3 : multigrain 1 : other 3 is the same as 8 : 6 : 2 : 6.
+                    Set one to 0 to remove that kind. "other" = chilli, garlic, spices...
 
    ---- HERO PILE (the heap that drops in on first load) ----
    pileTotal        total pieces on desktop
@@ -39,12 +45,14 @@
                    Total pieces on phones/tablets
    pileSize         size multiplier for every piece. 1 = current, 0.7 = smaller, 1.3 = bigger
    pileDropSpeed    how fast the heap falls on load. 1 = current, 2 = twice as fast
-   pileChips / pileMakhana / pileMillet / pileOther
+   pileCrunchies / pileMakhana / pileMultigrain / pileOther
                     ratio between the kinds of piece (same rule as the trail ratio)        */
 window.DT_CONFIG = {
-  heroScroll: 380,
-  heroScrollTablet: 260,
-  heroScrollMobile: 200,
+  newMode: false,
+
+  heroScroll: 180,
+  heroScrollTablet: 170,
+  heroScrollMobile: 140,
   heroSpeed: 1.5,
   mascotScroll: 330,
   mascotScrollTablet: 240,
@@ -59,24 +67,28 @@ window.DT_CONFIG = {
   trailSize: 0.6,
   trailSpacing: 30,
   trailPieces: 42,
-  trailChips: 4,
+  trailCrunchies: 4,
   trailMakhana: 3,
-  trailMillet: 1,
+  trailMultigrain: 1,
   trailOther: 3,
 
   pileTotal: 232,
   pileTotalMobile: 120,
   pileSize: 0.75,
   pileDropSpeed: 2,
-  pileChips: 100,
+  pileCrunchies: 100,
   pileMakhana: 56,
-  pileMillet: 24,
+  pileMultigrain: 24,
   pileOther: 52
 };
 
 (function () {
   var q = new URLSearchParams(location.search);
+  var mode = q.get('new_mode');
+  if (mode === null) mode = q.get('newMode');
+  if (mode !== null) window.DT_CONFIG.newMode = /^(true|1|yes|on)$/i.test(mode);
   Object.keys(window.DT_CONFIG).forEach(function (k) {
+    if (k === 'newMode') return;
     var v = parseFloat(q.get(k));
     if (isFinite(v) && v >= 0) window.DT_CONFIG[k] = v;
   });

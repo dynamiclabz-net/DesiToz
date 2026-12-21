@@ -7,7 +7,7 @@
   function lineHTML(l) {
     var f = D.bySlug[l.slug];
     return '<article class="ci" data-slug="' + f.slug + '"><div class="ci-img" style="background:' + f.theme.bg + '"><img src="' + f.packet + '" alt="" width="120" height="162"></div>' +
-      '<div><h3>' + f.name + '</h3><small>Makhana &amp; millet chips &middot; 80 g &middot; ' + D.money(f.price) + ' each</small>' +
+      '<div><h3>' + f.name + '</h3><small>Makhana &amp; multigrain crunchies &middot; 80 g &middot; ' + D.money(f.price) + ' each</small>' +
       '<div class="d-flex align-items-center flex-wrap"><div class="qty" role="group" aria-label="Quantity for ' + f.name + '"><button type="button" data-act="dec" aria-label="Decrease quantity">&minus;</button><output>' + l.qty + '</output><button type="button" data-act="inc" aria-label="Increase quantity">+</button></div>' +
       '<button type="button" class="ci-rm" data-act="rm">Remove</button></div></div>' +
       '<div class="ci-total"><span data-line>' + D.money(f.price * l.qty) + '</span><small>' + l.qty + ' &times; ' + D.money(f.price) + '</small></div></article>';

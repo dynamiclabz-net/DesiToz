@@ -24,7 +24,7 @@
   /* ---------------- header ---------------- */
   function headerHTML() {
     var base = isHome ? '' : 'index.html';
-    var strip = 'Loud, but still desi.|Desi taste. Crazy crunch. Protein power.|Makhana & millet chips|Roasted, not fried|No palm oil. No maida.|#HarFlavourEkKhel|Made for the love of crunch'.split('|');
+    var strip = 'Loud, but still desi.|Desi taste. Crazy crunch. Protein power.|Makhana & multigrain crunchies|Roasted, not fried|Gluten free|No palm oil. No maida.|#HarFlavourEkKhel|Made for the love of crunch'.split('|');
     var track = '';
     for (var k = 0; k < 2; k++) strip.forEach(function (s) { track += '<span>' + s + '</span>'; });
     var drop = D.flavours.map(function (f) {
@@ -113,7 +113,7 @@
     var shop = D.flavours.map(function (f) { return '<li><a href="product.html?f=' + f.slug + '" data-wipe data-wipe-color="' + f.theme.bg + '">' + f.name + '</a></li>'; }).join('');
     return '<footer class="dt-footer" id="contact"><div class="container-xl"><div class="row g-5">' +
       '<div class="col-lg-4"><img class="f-logo mb-3" src="img/brand/logo.webp" width="90" height="70" alt="Desitoz"><p class="mb-2">' + D.brand.about.replace('&', '&amp;') + '</p><p class="mb-3 fw-bold" style="color:var(--yellow)">' + D.brand.hashtag + '</p>' +
-      '<p class="small opacity-75 mb-3">A product of <span class="mb-3 fw-bold" style="color:var(--yellow)">' + D.brand.company + '</span></p>' +
+      '<p class="small opacity-75 mb-3">A product of ' + D.brand.company + '</p>' +
       '<div class="dt-socials"><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a><a href="https://wa.me/" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a></div></div>' +
       '<div class="col-6 col-lg-2"><h3>Shop</h3><ul>' + shop + '<li><a href="cart.html" data-wipe>Your cart</a></li></ul></div>' +
       '<div class="col-6 col-lg-2"><h3>Help</h3><ul><li><a href="#">Shipping &amp; delivery</a></li><li><a href="#">Returns &amp; refunds</a></li><li><a href="#">Privacy policy</a></li><li><a href="#">Terms of service</a></li><li><a href="#">FAQs</a></li></ul></div>' +
@@ -234,13 +234,13 @@
   function mountTrail() {
     if (reduce || !hasGsap || !(window.matchMedia('(hover: hover) and (pointer: fine)').matches || /[?&]trail=1/.test(location.search))) return;
     var layer = document.createElement('div'); layer.className = 'dt-trail'; layer.setAttribute('aria-hidden', 'true'); document.body.appendChild(layer);
-    var T = Object.assign({ trailSize: .6, trailSpacing: 40, trailPieces: 42, trailChips: 4, trailMakhana: 3, trailMillet: 1, trailOther: 3 }, window.DT_CONFIG || {});
-    var OTHER = ['red-chilli', 'lemon', 'coriander-leaf', 'garlic', 'cheese-cubes', 'tomato-half', 'sev', 'star-anise', 'onion-rings', 'pomegranate', 'green-chilli', 'mustard', 'chilli-flakes', 'peppercorn', 'fennel', 'mint'];
-    var kinds = [['chip', ['chip'], T.trailChips], ['makhana', ['makhana-1', 'makhana-2'], T.trailMakhana], ['millet', ['millet-1', 'millet-4', 'millet-5', 'millet-2', 'millet-6'], T.trailMillet], ['other', OTHER, T.trailOther]];
+    var T = Object.assign({ trailSize: .6, trailSpacing: 40, trailPieces: 42, trailCrunchies: 4, trailMakhana: 3, trailMultigrain: 1, trailOther: 3 }, window.DT_CONFIG || {});
+    var OTHER = ['red-chilli', 'coriander-leaf', 'garlic', 'cheese-cubes', 'tomato-half', 'sev', 'star-anise', 'onion-rings', 'pomegranate', 'green-chilli', 'mustard', 'chilli-flakes', 'peppercorn', 'fennel', 'mint'];
+    var kinds = [['chip', ['chip'], T.trailCrunchies], ['makhana', ['makhana-1', 'makhana-2'], T.trailMakhana], ['multigrain', ['multigrain-1', 'multigrain-4', 'multigrain-5', 'multigrain-2', 'multigrain-6'], T.trailMultigrain], ['other', OTHER, T.trailOther]];
     var wSum = kinds.reduce(function (n, k) { return n + k[2]; }, 0) || 1, pool = [], srcs = [];
     kinds.forEach(function (k) { var n = Math.round(T.trailPieces * k[2] / wSum); for (var j = 0; j < n; j++) srcs.push(k[1][j % k[1].length]); });
     for (var s2 = srcs.length - 1; s2 > 0; s2--) { var r2 = Math.floor(Math.random() * (s2 + 1)), tmp = srcs[s2]; srcs[s2] = srcs[r2]; srcs[r2] = tmp; }
-    var baseW = function (n) { return (n === 'chip' ? 66 : /^makhana/.test(n) ? 54 : /^millet/.test(n) ? 54 : 46) * T.trailSize; };
+    var baseW = function (n) { return (n === 'chip' ? 66 : /^makhana/.test(n) ? 54 : /^multigrain/.test(n) ? 54 : 46) * T.trailSize; };
     for (var i = 0; i < srcs.length; i++) { var im = new Image(); im.src = ING(srcs[i]); im.alt = ''; im.width = baseW(srcs[i]); im.style.width = baseW(srcs[i]) + 'px'; layer.appendChild(im); pool.push(im); }
     var last = { x: -999, y: -999 };
     window.addEventListener('pointermove', function (e) {

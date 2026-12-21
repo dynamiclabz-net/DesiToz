@@ -17,7 +17,7 @@
   $$('.free-at').forEach(function (e) { e.textContent = D.money(D.brand.freeShipAt); });
   $('#shipFee').textContent = D.money(D.brand.shipFee);
   $('#pdFacts').innerHTML = D.labelFacts.map(function (f) {
-    return '<div class="col-6 col-lg-3"><div class="fact"><i class="bi ' + f.icon + '"></i><h3>' + f.title + '</h3><p>' + f.text + '</p></div></div>';
+    return '<div class="col-6 col-lg"><div class="fact"><i class="bi ' + f.icon + '"></i><h3>' + f.title + '</h3><p>' + f.text + '</p></div></div>';
   }).join('');
   var flavBox = $('#pdFlav');
   F.forEach(function (f) {
@@ -47,7 +47,7 @@
     $$('.pd-fl', floaters).forEach(function (el) {
       if (hasGsap && animate && !reduce) gsap.to(el, { scale: 0, rotation: '+=120', opacity: 0, duration: .3, ease: 'back.in(2)', onComplete: function () { el.remove(); } }); else el.remove();
     });
-    var names = f ? f.ing.concat(['makhana-1', 'chip', 'makhana-2', 'makhana-1', 'chip', 'makhana-2']) : ['makhana-1', 'chip', 'red-chilli', 'coriander-leaf', 'lemon', 'makhana-2', 'garlic', 'cheese-cubes', 'tomato-half', 'star-anise', 'makhana-1', 'chip'];
+    var names = f ? f.ing.concat(['makhana-1', 'chip', 'makhana-2', 'makhana-1', 'chip', 'makhana-2']) : ['makhana-1', 'chip', 'red-chilli', 'coriander-leaf', 'mint', 'makhana-2', 'garlic', 'cheese-cubes', 'tomato-half', 'star-anise', 'makhana-1', 'chip'];
     var count = window.innerWidth < 768 ? 7 : FPOS.length;
     for (var i = 0; i < count; i++) {
       var p = FPOS[i], el = mk('div', 'pd-fl'), inn = mk('div', 'fl-' + 'abc'.charAt(i % 3)), im = imgEl(names[i % names.length]);
@@ -92,10 +92,10 @@
     var has = !!f;
     wrap.style.display = has ? '' : 'none'; fan.style.display = has ? 'none' : ''; $('.pd-halo').style.opacity = 1;
     if (has) {
-      if (!animate) { packet.src = f.packet; packet.alt = f.name + ' — Desitoz makhana & millet chips, 80 g'; }
+      if (!animate) { packet.src = f.packet; packet.alt = f.name + ' — Desitoz makhana & multigrain crunchies, 80 g'; }
       else {
         gsap.timeline().to(wrap, { rotationY: -90, scale: .7, x: -60, duration: .28, ease: 'power2.in', overwrite: true })
-          .add(function () { packet.src = f.packet; packet.alt = f.name + ' — Desitoz makhana & millet chips, 80 g'; })
+          .add(function () { packet.src = f.packet; packet.alt = f.name + ' — Desitoz makhana & multigrain crunchies, 80 g'; })
           .fromTo(wrap, { rotationY: 90, scale: .7, x: 60 }, { rotationY: 0, scale: 1, x: 0, duration: .85, ease: 'back.out(1.8)' });
         DT.pop(wrap, f.slug, { count: 14 });
       }
@@ -103,12 +103,12 @@
     buildOrbit(f); buildFloaters(f, animate);
 
     // info
-    var tags = f ? f.tags : ['Roasted, not fried', 'No palm oil', 'No maida'];
+    var tags = f ? f.tags : ['Roasted, not fried', 'No palm oil', 'No maida', 'Gluten free'];
     $('#pdTags').innerHTML = tags.map(function (x) { return '<span class="tag-chip">' + x + '</span>'; }).join('');
     $('#pdName').textContent = f ? f.name : 'Pick your flavour';
-    $('#pdSub').textContent = f ? 'Makhana & millet chips \u00B7 80 g' : 'Desitoz makhana & millet chips';
+    $('#pdSub').textContent = f ? 'Makhana & multigrain crunchies \u00B7 80 g' : 'Desitoz makhana & multigrain crunchies';
     $('#pdPrice').textContent = (f ? '' : 'From ') + D.money(f ? f.price : F[0].price);
-    $('#pdDesc').textContent = f ? f.desc : 'Five desi flavours of roasted makhana & millet chips. Tap a pack to see its story, what is inside and the price.';
+    $('#pdDesc').textContent = f ? f.desc : 'Five desi flavours of roasted makhana & multigrain crunchies. Tap a pack to see its story, what is inside and the price.';
     $('#pdTaste').className = 'pd-taste';
     $('#pdTaste').innerHTML = f ? f.inside.map(function (x) { return '<span><img src="' + ING(x[1]) + '" alt="">' + x[0] + '</span>'; }).join('') : '';
     $$('.pf', flavBox).forEach(function (b) { var on = f && b.getAttribute('data-slug') === f.slug; b.classList.toggle('is-active', !!on); b.setAttribute('aria-pressed', !!on); });
@@ -123,7 +123,7 @@
     $('#pdNutri tbody').innerHTML = f && f.nutrition ? f.nutrition.map(function (r) { return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('') : '';
     renderRelated();
     $('#bcName').textContent = f ? f.name : 'Pick a flavour';
-    document.title = f ? f.name + ' Makhana & Millet Chips | Desitoz' : 'Shop Desitoz Makhana & Millet Chips';
+    document.title = f ? f.name + ' Makhana & Multigrain Crunchies | Desitoz' : 'Shop Desitoz Makhana & Multigrain Crunchies';
     try { history.replaceState(null, '', f ? '?f=' + f.slug : location.pathname); } catch (e) { /* file:// */ }
 
     // sticky bar
